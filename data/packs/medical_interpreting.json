@@ -1,0 +1,4724 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "medical_interpreting",
+  "title": "의료 통역 Knowledge Pack",
+  "description": "진료실·병동·응급실에서 자주 나오는 표현. 환자에게 말할 때와 의료진·차트용 표현을 구분했습니다.",
+  "primary_domain": "Medicine",
+  "source_type": "LocalKnowledgePack",
+  "verification_status": "Verified",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "ru"
+  ],
+  "concepts": [
+    {
+      "key": "medical_001_진통제",
+      "canonical_name": "진통제",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ko] 진통제: 환자·의료진 모두에게 쓰는 중립적 용어. | [painkiller ↔ analgesic] 뜻은 같고 격식만 다르다. 청자가 누구인지로 고른다.",
+      "aliases": [
+        {
+          "text": "진통제",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "환자·의료진 모두에게 쓰는 중립적 용어."
+        },
+        {
+          "text": "painkiller",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자에게 설명할 때 가장 잘 통한다."
+        },
+        {
+          "text": "analgesic",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "의료진 간",
+          "note": "차트, 처방, 의료진 사이 대화. 환자는 못 알아듣는 경우가 많다."
+        },
+        {
+          "text": "pain medication",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "painkiller보다 조금 더 중립적. 미국 병원에서 자주 쓴다."
+        },
+        {
+          "text": "痛み止め",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "진료실에서 환자에게 말할 때."
+        },
+        {
+          "text": "鎮痛剤",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서",
+          "note": "처방전, 설명서, 의료진 간."
+        },
+        {
+          "text": "обезболивающее",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자에게는 이 말. 형용사가 명사화된 일상어."
+        },
+        {
+          "text": "анальгетик",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "의료진 간",
+          "note": "의학 용어. 처방·차트."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "진통제",
+          "register": "clinical",
+          "confidence": 0.92,
+          "note": "환자·의료진 모두에게 쓰는 중립적 용어."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "painkiller",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자에게 설명할 때 가장 잘 통한다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "en",
+          "expression": "analgesic",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "차트, 처방, 의료진 사이 대화. 환자는 못 알아듣는 경우가 많다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "pain medication",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "painkiller보다 조금 더 중립적. 미국 병원에서 자주 쓴다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ja",
+          "expression": "痛み止め",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "진료실에서 환자에게 말할 때."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ja",
+          "expression": "鎮痛剤",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "처방전, 설명서, 의료진 간."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "обезболивающее",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자에게는 이 말. 형용사가 명사화된 일상어."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "ru",
+          "expression": "анальгетик",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "의학 용어. 처방·차트."
+        }
+      ],
+      "examples": [
+        {
+          "language": "ko",
+          "text": "진통제 처방해 드릴 테니 식후에 드세요.",
+          "translation": "I'll prescribe you a painkiller. Take it after meals.",
+          "situation": "복약 지도"
+        },
+        {
+          "language": "en",
+          "text": "Are you taking any painkillers at home?",
+          "translation": "집에서 드시는 진통제가 있나요?",
+          "situation": "진료실 문진"
+        }
+      ]
+    },
+    {
+      "key": "medical_002_약",
+      "canonical_name": "약",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (약 — medicine / medication)",
+      "aliases": [
+        {
+          "text": "약",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "medicine",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "medication",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "복약 중인 약 전체를 가리킬 때. 'Are you on any medication?'"
+        },
+        {
+          "text": "薬",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "лекарство",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "препарат",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "의료진이 쓰는 말. 환자에게는 лекарство."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "약",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "medicine",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "medication",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "복약 중인 약 전체를 가리킬 때. 'Are you on any medication?'"
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "薬",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "лекарство",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "препарат",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "의료진이 쓰는 말. 환자에게는 лекарство."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_003_항생제",
+      "canonical_name": "항생제",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (항생제 — antibiotic)",
+      "aliases": [
+        {
+          "text": "항생제",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "antibiotic",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "抗生物質",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "抗生剤",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "의료진이 더 자주 쓰는 줄임말."
+        },
+        {
+          "text": "антибиотик",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "항생제",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "antibiotic",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "抗生物質",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "抗生剤",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "의료진이 더 자주 쓰는 줄임말."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "антибиотик",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_004_혈압",
+      "canonical_name": "혈압",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (혈압 — blood pressure)",
+      "aliases": [
+        {
+          "text": "혈압",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "blood pressure",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "血圧",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "давление",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자는 그냥 давление라고 한다. '혈압이 높다' = давление высокое."
+        },
+        {
+          "text": "артериальное давление",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서",
+          "note": "차트·의료진 표현. 약어 АД."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "혈압",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "blood pressure",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "血圧",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "давление",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자는 그냥 давление라고 한다. '혈압이 높다' = давление высокое."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "артериальное давление",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "차트·의료진 표현. 약어 АД."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_005_고혈압",
+      "canonical_name": "고혈압",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (고혈압 — high blood pressure / hypertension)",
+      "aliases": [
+        {
+          "text": "고혈압",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "high blood pressure",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "hypertension",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "의료진 간",
+          "note": "차트 약어 HTN."
+        },
+        {
+          "text": "高血圧",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "гипертония",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자도 의사도 흔히 쓴다."
+        },
+        {
+          "text": "артериальная гипертензия",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "차트·문서",
+          "note": "진단서·차트의 정식 명칭."
+        },
+        {
+          "text": "высокое давление",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "증상을 말할 때. 병명으로는 гипертония."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "고혈압",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "high blood pressure",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "en",
+          "expression": "hypertension",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "차트 약어 HTN."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "高血圧",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "гипертония",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자도 의사도 흔히 쓴다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "артериальная гипертензия",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "진단서·차트의 정식 명칭."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "высокое давление",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "증상을 말할 때. 병명으로는 гипертония."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_006_당뇨병",
+      "canonical_name": "당뇨병",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (당뇨병 — diabetes)",
+      "aliases": [
+        {
+          "text": "당뇨병",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "당뇨",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "구어에서는 '당뇨'로 줄여 말한다."
+        },
+        {
+          "text": "diabetes",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "糖尿病",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "диабет",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "сахарный диабет",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "정식 명칭. 환자도 자주 쓴다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "당뇨병",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "당뇨",
+          "register": "casual",
+          "confidence": 0.78,
+          "note": "구어에서는 '당뇨'로 줄여 말한다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "diabetes",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "糖尿病",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "диабет",
+          "register": "casual",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "сахарный диабет",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "정식 명칭. 환자도 자주 쓴다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_007_심근경색",
+      "canonical_name": "심근경색",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (심근경색 — heart attack / myocardial infarction) | [심근경색 ↔ 심장마비] 심근경색은 혈관이 막힌 것, 심장마비(심정지)는 심장이 멈춘 것. 환자 말은 그대로 옮기되 의료진이 구분해 물으면 정확히.",
+      "aliases": [
+        {
+          "text": "심근경색",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "심장마비",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "환자·가족이 쓰는 말. 의학적으로는 심정지와 구분된다."
+        },
+        {
+          "text": "heart attack",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "myocardial infarction",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "의료진 간",
+          "note": "차트 약어 MI."
+        },
+        {
+          "text": "心筋梗塞",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "инфаркт",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "инфаркт миокарда",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "심근경색",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "심장마비",
+          "register": "casual",
+          "confidence": 0.78,
+          "note": "환자·가족이 쓰는 말. 의학적으로는 심정지와 구분된다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "heart attack",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "en",
+          "expression": "myocardial infarction",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "차트 약어 MI."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "心筋梗塞",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "инфаркт",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "инфаркт миокарда",
+          "register": "clinical",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_008_뇌졸중",
+      "canonical_name": "뇌졸중",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (뇌졸중 — stroke)",
+      "aliases": [
+        {
+          "text": "뇌졸중",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "중풍",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "고령 환자가 자주 쓰는 말."
+        },
+        {
+          "text": "stroke",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "脳卒中",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "инсульт",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "뇌졸중",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "중풍",
+          "register": "casual",
+          "confidence": 0.78,
+          "note": "고령 환자가 자주 쓰는 말."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "stroke",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "脳卒中",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "инсульт",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_009_수술",
+      "canonical_name": "수술",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (수술 — surgery / operation)",
+      "aliases": [
+        {
+          "text": "수술",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "surgery",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "operation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "영국식·구어. 'have an operation'."
+        },
+        {
+          "text": "手術",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "операция",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "수술",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "surgery",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "operation",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "영국식·구어. 'have an operation'."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "手術",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "операция",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_010_마취",
+      "canonical_name": "마취",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (마취 — anesthesia)",
+      "aliases": [
+        {
+          "text": "마취",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "anesthesia",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "麻酔",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "наркоз",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "환자는 마취 전반을 наркоз라고 부르지만, 원래는 전신마취 뜻. 국소마취는 местная анестезия."
+        },
+        {
+          "text": "анестезия",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "의료진 간"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "마취",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "anesthesia",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "麻酔",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "наркоз",
+          "register": "casual",
+          "confidence": 0.85,
+          "note": "환자는 마취 전반을 наркоз라고 부르지만, 원래는 전신마취 뜻. 국소마취는 местная анестезия."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "ru",
+          "expression": "анестезия",
+          "register": "clinical",
+          "confidence": 0.9
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_011_전신마취",
+      "canonical_name": "전신마취",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (전신마취 — general anesthesia)",
+      "aliases": [
+        {
+          "text": "전신마취",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "general anesthesia",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "全身麻酔",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "общий наркоз",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "전신마취",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "general anesthesia",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "全身麻酔",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "общий наркоз",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_012_부분마취",
+      "canonical_name": "부분마취",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (부분마취 — local anesthesia)",
+      "aliases": [
+        {
+          "text": "부분마취",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "국소마취",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "local anesthesia",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "局所麻酔",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "местная анестезия",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "부분마취",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "국소마취",
+          "register": "clinical",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "local anesthesia",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "局所麻酔",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "местная анестезия",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_013_처방전",
+      "canonical_name": "처방전",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (처방전 — prescription)",
+      "aliases": [
+        {
+          "text": "처방전",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "prescription",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "処方箋",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "рецепт",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "처방전",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "prescription",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "処方箋",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "рецепт",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_014_부작용",
+      "canonical_name": "부작용",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (부작용 — side effect)",
+      "aliases": [
+        {
+          "text": "부작용",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "side effect",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "副作用",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "побочный эффект",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "побочное действие",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "약 설명서(инструкция)에 쓰는 표현."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "부작용",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "side effect",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "副作用",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "побочный эффект",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "побочное действие",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "약 설명서(инструкция)에 쓰는 표현."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_015_알레르기",
+      "canonical_name": "알레르기",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (알레르기 — allergy)",
+      "aliases": [
+        {
+          "text": "알레르기",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "allergy",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "アレルギー",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "аллергия",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "알레르기",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "allergy",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "アレルギー",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "аллергия",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": [
+        {
+          "language": "en",
+          "text": "Do you have any allergies to medications?",
+          "translation": "약물 알레르기가 있으신가요?",
+          "situation": "진료실 문진"
+        }
+      ]
+    },
+    {
+      "key": "medical_016_응급실",
+      "canonical_name": "응급실",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (응급실 — emergency room / A&E)",
+      "aliases": [
+        {
+          "text": "응급실",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "emergency room",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "미국. 줄여서 ER."
+        },
+        {
+          "text": "A&E",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "영국(Accident & Emergency)."
+        },
+        {
+          "text": "救急外来",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "救急救命室",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7
+        },
+        {
+          "text": "приёмное отделение",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "병원 입구에서 환자를 받는 부서. 일상에서는 приёмный покой."
+        },
+        {
+          "text": "отделение неотложной помощи",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "응급실",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "emergency room",
+          "register": "formal",
+          "confidence": 0.9,
+          "note": "미국. 줄여서 ER."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "A&E",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "영국(Accident & Emergency)."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "救急外来",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "救急救命室",
+          "register": "clinical",
+          "confidence": 0.7
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "приёмное отделение",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "병원 입구에서 환자를 받는 부서. 일상에서는 приёмный покой."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "отделение неотложной помощи",
+          "register": "clinical",
+          "confidence": 0.75
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_017_입원",
+      "canonical_name": "입원",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (입원 — hospitalization / admission)",
+      "aliases": [
+        {
+          "text": "입원",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "hospitalization",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "admission",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "의료진 간",
+          "note": "'be admitted' 가 실제로 더 자주 쓰인다."
+        },
+        {
+          "text": "入院",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "госпитализация",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "лечь в больницу",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자에게는 동사구로 말한다. 'Вам нужно лечь в больницу.'"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "입원",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "hospitalization",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "en",
+          "expression": "admission",
+          "register": "clinical",
+          "confidence": 0.85,
+          "note": "'be admitted' 가 실제로 더 자주 쓰인다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "入院",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "госпитализация",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "лечь в больницу",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자에게는 동사구로 말한다. 'Вам нужно лечь в больницу.'"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_018_퇴원",
+      "canonical_name": "퇴원",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (퇴원 — discharge)",
+      "aliases": [
+        {
+          "text": "퇴원",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "discharge",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "退院",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "выписка",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "퇴원",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "discharge",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "退院",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "выписка",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_019_진단",
+      "canonical_name": "진단",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (진단 — diagnosis)",
+      "aliases": [
+        {
+          "text": "진단",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "diagnosis",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "診断",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "диагноз",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "진단",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "diagnosis",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "診断",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "диагноз",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_020_증상",
+      "canonical_name": "증상",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (증상 — symptom)",
+      "aliases": [
+        {
+          "text": "증상",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "symptom",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "症状",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "симптом",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "жалобы",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "situation": "차트·문서",
+          "note": "차트의 '주소(主訴)' 항목. 환자가 호소하는 증상."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "증상",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "symptom",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "症状",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "симптом",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "жалобы",
+          "register": "clinical",
+          "confidence": 0.7,
+          "note": "차트의 '주소(主訴)' 항목. 환자가 호소하는 증상."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_021_통증",
+      "canonical_name": "통증",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (통증 — pain)",
+      "aliases": [
+        {
+          "text": "통증",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "아픔",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "pain",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "痛み",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "боль",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "통증",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "아픔",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "pain",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "痛み",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "боль",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": [
+        {
+          "language": "en",
+          "text": "On a scale of zero to ten, how bad is the pain?",
+          "translation": "0에서 10까지라면 통증이 어느 정도인가요?",
+          "situation": "진료실 문진"
+        }
+      ]
+    },
+    {
+      "key": "medical_022_염증",
+      "canonical_name": "염증",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (염증 — inflammation)",
+      "aliases": [
+        {
+          "text": "염증",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "inflammation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "炎症",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "воспаление",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "염증",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "inflammation",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "炎症",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "воспаление",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_023_골절",
+      "canonical_name": "골절",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (골절 — fracture / broken bone)",
+      "aliases": [
+        {
+          "text": "골절",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "뼈가 부러짐",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "fracture",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "broken bone",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "骨折",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "перелом",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "골절",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "뼈가 부러짐",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "fracture",
+          "register": "clinical",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "broken bone",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "骨折",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "перелом",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_024_수혈",
+      "canonical_name": "수혈",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (수혈 — blood transfusion)",
+      "aliases": [
+        {
+          "text": "수혈",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "blood transfusion",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "輸血",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "переливание крови",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "수혈",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "blood transfusion",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "輸血",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "переливание крови",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_025_금식",
+      "canonical_name": "금식",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (금식 — fasting / NPO)",
+      "aliases": [
+        {
+          "text": "금식",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "fasting",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "NPO",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "차트·문서",
+          "note": "nil per os. 차트와 의료진 지시에만. 환자에게는 'nothing to eat or drink'."
+        },
+        {
+          "text": "絶食",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "натощак",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "'공복 상태로 오세요' = Приходите натощак. 수술 전 금식 지시는 'Ничего не есть и не пить'."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "금식",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "fasting",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "en",
+          "expression": "NPO",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "nil per os. 차트와 의료진 지시에만. 환자에게는 'nothing to eat or drink'."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "絶食",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "натощак",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "'공복 상태로 오세요' = Приходите натощак. 수술 전 금식 지시는 'Ничего не есть и не пить'."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_026_동의서",
+      "canonical_name": "동의서",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (동의서 — consent form / informed consent)",
+      "aliases": [
+        {
+          "text": "동의서",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "consent form",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "informed consent",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "설명을 듣고 하는 동의라는 절차 자체."
+        },
+        {
+          "text": "同意書",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "согласие на операцию",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "информированное согласие",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "차트·문서"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "동의서",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "consent form",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "informed consent",
+          "register": "clinical",
+          "confidence": 0.8,
+          "note": "설명을 듣고 하는 동의라는 절차 자체."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "同意書",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "согласие на операцию",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "информированное согласие",
+          "register": "formal",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_027_보호자",
+      "canonical_name": "보호자",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ko] 보호자: 한국 병원 특유의 말. 가족·간병인·법적 대리인을 다 뭉뚱그린다. 상대 언어에서는 누구인지 먼저 정해야 한다.",
+      "aliases": [
+        {
+          "text": "보호자",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "한국 병원 특유의 말. 가족·간병인·법적 대리인을 다 뭉뚱그린다. 상대 언어에서는 누구인지 먼저 정해야 한다."
+        },
+        {
+          "text": "family member",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "동행한 가족이면 이쪽."
+        },
+        {
+          "text": "caregiver",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "돌보는 사람. 가족이 아닐 수 있다."
+        },
+        {
+          "text": "guardian",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "법적 후견인. 미성년자·의사결정 무능력자일 때만."
+        },
+        {
+          "text": "付き添い",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "동행한 사람."
+        },
+        {
+          "text": "保護者",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "미성년자의 부모·후견인."
+        },
+        {
+          "text": "сопровождающий",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "родственник",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "가족이면 그냥 родственник."
+        },
+        {
+          "text": "опекун",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.55,
+          "note": "법적 후견인에 한정."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "보호자",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "한국 병원 특유의 말. 가족·간병인·법적 대리인을 다 뭉뚱그린다. 상대 언어에서는 누구인지 먼저 정해야 한다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "family member",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "동행한 가족이면 이쪽."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "caregiver",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "돌보는 사람. 가족이 아닐 수 있다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "guardian",
+          "register": "legal",
+          "confidence": 0.6,
+          "note": "법적 후견인. 미성년자·의사결정 무능력자일 때만."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "付き添い",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "동행한 사람."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "保護者",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "미성년자의 부모·후견인."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "сопровождающий",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "родственник",
+          "register": "casual",
+          "confidence": 0.75,
+          "note": "가족이면 그냥 родственник."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "опекун",
+          "register": "legal",
+          "confidence": 0.55,
+          "note": "법적 후견인에 한정."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_028_주치의",
+      "canonical_name": "주치의",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (주치의 — attending physician / your doctor)",
+      "aliases": [
+        {
+          "text": "주치의",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "attending physician",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "의료진 간"
+        },
+        {
+          "text": "your doctor",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "主治医",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "лечащий врач",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "주치의",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "의료진 간",
+          "language": "en",
+          "expression": "attending physician",
+          "register": "clinical",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "your doctor",
+          "register": "casual",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "主治医",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "лечащий врач",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_029_간호사",
+      "canonical_name": "간호사",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ru] медсестра: 여성형. 남자 간호사는 медбрат.",
+      "aliases": [
+        {
+          "text": "간호사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "nurse",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "看護師",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "медсестра",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "여성형. 남자 간호사는 медбрат."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "간호사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "nurse",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "看護師",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "медсестра",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "여성형. 남자 간호사는 медбрат."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_030_혈액검사",
+      "canonical_name": "혈액검사",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (혈액검사 — blood test)",
+      "aliases": [
+        {
+          "text": "혈액검사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "피검사",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "blood test",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "血液検査",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "анализ крови",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "혈액검사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "피검사",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "blood test",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "血液検査",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "анализ крови",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_031_소변검사",
+      "canonical_name": "소변검사",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (소변검사 — urine test)",
+      "aliases": [
+        {
+          "text": "소변검사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "urine test",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "尿検査",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "анализ мочи",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "소변검사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "urine test",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "尿検査",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "анализ мочи",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_032_엑스레이",
+      "canonical_name": "엑스레이",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ja] レントゲン: 일본에서는 X線보다 レントゲン이 훨씬 흔하다.",
+      "aliases": [
+        {
+          "text": "엑스레이",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "X-ray",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "レントゲン",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "일본에서는 X線보다 レントゲン이 훨씬 흔하다."
+        },
+        {
+          "text": "рентген",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "엑스레이",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "X-ray",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "レントゲン",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "일본에서는 X線보다 レントゲン이 훨씬 흔하다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "рентген",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_033_ct",
+      "canonical_name": "CT",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ru] КТ: компьютерная томография의 약자. 말할 때도 КТ[카테].",
+      "aliases": [
+        {
+          "text": "CT",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "CT scan",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "CT",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "КТ",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "компьютерная томография의 약자. 말할 때도 КТ[카테]."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "CT",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "CT scan",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "CT",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "КТ",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "компьютерная томография의 약자. 말할 때도 КТ[카테]."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_034_mri",
+      "canonical_name": "MRI",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ru] МРТ: магнитно-резонансная томография. 말할 때 [엠에르테].",
+      "aliases": [
+        {
+          "text": "MRI",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "MRI",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "MRI",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "МРТ",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "магнитно-резонансная томография. 말할 때 [엠에르테]."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "MRI",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "MRI",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "MRI",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "МРТ",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "магнитно-резонансная томография. 말할 때 [엠에르테]."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_035_어지럼증",
+      "canonical_name": "어지럼증",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (어지럼증 — dizziness)",
+      "aliases": [
+        {
+          "text": "어지럼증",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "어지러움",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "dizziness",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "めまい",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "головокружение",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "어지럼증",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "어지러움",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "dizziness",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "めまい",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "головокружение",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_036_메스꺼움",
+      "canonical_name": "메스꺼움",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (메스꺼움 — nausea)",
+      "aliases": [
+        {
+          "text": "메스꺼움",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "울렁거림",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "nausea",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "吐き気",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "тошнота",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "메스꺼움",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "울렁거림",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "nausea",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "吐き気",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "тошнота",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_037_구토",
+      "canonical_name": "구토",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (구토 — vomiting / throwing up)",
+      "aliases": [
+        {
+          "text": "구토",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "vomiting",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "throwing up",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "嘔吐",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "рвота",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "구토",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "vomiting",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "throwing up",
+          "register": "casual",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "嘔吐",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "рвота",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_038_설사",
+      "canonical_name": "설사",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (설사 — diarrhea)",
+      "aliases": [
+        {
+          "text": "설사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "diarrhea",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "下痢",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "понос",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "환자는 거의 понос라고 한다."
+        },
+        {
+          "text": "диарея",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "차트·문서"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "설사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "diarrhea",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "下痢",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "понос",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자는 거의 понос라고 한다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "диарея",
+          "register": "clinical",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_039_변비",
+      "canonical_name": "변비",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (변비 — constipation)",
+      "aliases": [
+        {
+          "text": "변비",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "constipation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "便秘",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "запор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "변비",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "constipation",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "便秘",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "запор",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_040_발열",
+      "canonical_name": "발열",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (발열 — fever)",
+      "aliases": [
+        {
+          "text": "발열",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "열",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "환자에게는 '열이 나세요?'"
+        },
+        {
+          "text": "fever",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "熱",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "発熱",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        },
+        {
+          "text": "температура",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명",
+          "note": "'열이 있다' = у меня температура. 러시아어에서 жар는 문어적."
+        },
+        {
+          "text": "лихорадка",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "situation": "차트·문서"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "발열",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "열",
+          "register": "casual",
+          "confidence": 0.78,
+          "note": "환자에게는 '열이 나세요?'"
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "fever",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ja",
+          "expression": "熱",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ja",
+          "expression": "発熱",
+          "register": "clinical",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "температура",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "'열이 있다' = у меня температура. 러시아어에서 жар는 문어적."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "лихорадка",
+          "register": "clinical",
+          "confidence": 0.7
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_041_기침",
+      "canonical_name": "기침",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (기침 — cough)",
+      "aliases": [
+        {
+          "text": "기침",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "cough",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "咳",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "кашель",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "기침",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "cough",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "咳",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "кашель",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_042_호흡곤란",
+      "canonical_name": "호흡곤란",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (호흡곤란 — shortness of breath / dyspnea)",
+      "aliases": [
+        {
+          "text": "호흡곤란",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "숨이 참",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "shortness of breath",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "dyspnea",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        },
+        {
+          "text": "息切れ",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "呼吸困難",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        },
+        {
+          "text": "одышка",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "затруднённое дыхание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "호흡곤란",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "숨이 참",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "shortness of breath",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "en",
+          "expression": "dyspnea",
+          "register": "clinical",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ja",
+          "expression": "息切れ",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ja",
+          "expression": "呼吸困難",
+          "register": "clinical",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "одышка",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "затруднённое дыхание",
+          "register": "clinical",
+          "confidence": 0.75
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_043_임신",
+      "canonical_name": "임신",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (임신 — pregnancy)",
+      "aliases": [
+        {
+          "text": "임신",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "pregnancy",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "妊娠",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "беременность",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "임신",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "pregnancy",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "妊娠",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "беременность",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_044_예방접종",
+      "canonical_name": "예방접종",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (예방접종 — vaccination / shot)",
+      "aliases": [
+        {
+          "text": "예방접종",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "백신",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "vaccination",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "shot",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "미국 구어. 'flu shot'."
+        },
+        {
+          "text": "予防接種",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "ワクチン",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "прививка",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "вакцинация",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "예방접종",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "백신",
+          "register": "casual",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "vaccination",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "en",
+          "expression": "shot",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "미국 구어. 'flu shot'."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "予防接種",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "ワクチン",
+          "register": "casual",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "прививка",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ru",
+          "expression": "вакцинация",
+          "register": "formal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_045_만성",
+      "canonical_name": "만성",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (만성 — chronic)",
+      "aliases": [
+        {
+          "text": "만성",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "chronic",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "慢性",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "хронический",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "만성",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "chronic",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "慢性",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "хронический",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_046_급성",
+      "canonical_name": "급성",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (급성 — acute)",
+      "aliases": [
+        {
+          "text": "급성",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "acute",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "急性",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "острый",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "급성",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "acute",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "急性",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "острый",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_047_양성_종양",
+      "canonical_name": "양성 종양",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ko] 양성 종양: 같은 '양성'이라도 종양은 良性(benign), 검사 결과는 陽性(positive). 통역 전에 어느 쪽인지 확인.",
+      "aliases": [
+        {
+          "text": "양성 종양",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "같은 '양성'이라도 종양은 良性(benign), 검사 결과는 陽性(positive). 통역 전에 어느 쪽인지 확인."
+        },
+        {
+          "text": "benign tumor",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "良性腫瘍",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "доброкачественная опухоль",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "양성 종양",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "같은 '양성'이라도 종양은 良性(benign), 검사 결과는 陽性(positive). 통역 전에 어느 쪽인지 확인."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "benign tumor",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "良性腫瘍",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "доброкачественная опухоль",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_048_악성_종양",
+      "canonical_name": "악성 종양",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (악성 종양 — malignant tumor)",
+      "aliases": [
+        {
+          "text": "악성 종양",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "malignant tumor",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "悪性腫瘍",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "злокачественная опухоль",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "악성 종양",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "malignant tumor",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "悪性腫瘍",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "злокачественная опухоль",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_049_양성_반응",
+      "canonical_name": "양성 반응",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[ko] 양성 반응: 검사 결과의 양성(陽性). 종양의 양성(良性)과 반대 뉘앙스이므로 주의.",
+      "aliases": [
+        {
+          "text": "양성 반응",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "검사 결과의 양성(陽性). 종양의 양성(良性)과 반대 뉘앙스이므로 주의."
+        },
+        {
+          "text": "positive",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "陽性",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "положительный",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "양성 반응",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "검사 결과의 양성(陽性). 종양의 양성(良性)과 반대 뉘앙스이므로 주의."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "positive",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "陽性",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "положительный",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_050_음성_반응",
+      "canonical_name": "음성 반응",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (음성 반응 — negative)",
+      "aliases": [
+        {
+          "text": "음성 반응",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "negative",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "陰性",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "отрицательный",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "음성 반응",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "negative",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "陰性",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "отрицательный",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_051_암",
+      "canonical_name": "암",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (암 — cancer) | [рак ↔ онкология] 환자·가족 앞에서는 онкология가 덜 충격적. 의사가 рак라고 직접 말하면 그대로 옮기되 톤에 주의.",
+      "aliases": [
+        {
+          "text": "암",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "cancer",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "がん",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "환자용 자료에서는 히라가나."
+        },
+        {
+          "text": "癌",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "차트·문서"
+        },
+        {
+          "text": "рак",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "онкология",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "환자 설명",
+          "note": "러시아어권에서는 рак라는 말을 피하려고 '종양학'이라는 뜻의 онкология를 완곡어로 쓴다. 'У него онкология.'"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "암",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "cancer",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "がん",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "환자용 자료에서는 히라가나."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ja",
+          "expression": "癌",
+          "register": "clinical",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "рак",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ru",
+          "expression": "онкология",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "러시아어권에서는 рак라는 말을 피하려고 '종양학'이라는 뜻의 онкология를 완곡어로 쓴다. 'У него онкология.'"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_052_복용하다",
+      "canonical_name": "복용하다",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "[en] take: take medicine. drink라고 하지 않는다. · [ru] принимать: принимать лекарство. пить таблетки도 구어로 흔하다.",
+      "aliases": [
+        {
+          "text": "복용하다",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "take",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "take medicine. drink라고 하지 않는다."
+        },
+        {
+          "text": "飲む",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "환자 설명"
+        },
+        {
+          "text": "服用する",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "차트·문서"
+        },
+        {
+          "text": "принимать",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "принимать лекарство. пить таблетки도 구어로 흔하다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "복용하다",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "take",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "take medicine. drink라고 하지 않는다."
+        },
+        {
+          "domain": "Medicine",
+          "situation": "환자 설명",
+          "language": "ja",
+          "expression": "飲む",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Medicine",
+          "situation": "차트·문서",
+          "language": "ja",
+          "expression": "服用する",
+          "register": "clinical",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "принимать",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "принимать лекарство. пить таблетки도 구어로 흔하다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "medical_053_금기",
+      "canonical_name": "금기",
+      "node_type": "TERM",
+      "primary_domain": "Medicine",
+      "secondary_domains": [],
+      "description": "Medicine 통역 핵심 개념 (금기 — contraindication)",
+      "aliases": [
+        {
+          "text": "금기",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "contraindication",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "禁忌",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "противопоказание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ko",
+          "expression": "금기",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "en",
+          "expression": "contraindication",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ja",
+          "expression": "禁忌",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Medicine",
+          "situation": "진료실 문진",
+          "language": "ru",
+          "expression": "противопоказание",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "relations": [
+    {
+      "source_key": "medical_001_진통제",
+      "relation_type": "IS_A",
+      "target_key": "medical_002_약",
+      "confidence": 0.8
+    },
+    {
+      "source_key": "medical_003_항생제",
+      "relation_type": "IS_A",
+      "target_key": "medical_002_약",
+      "confidence": 0.8
+    },
+    {
+      "source_key": "medical_011_전신마취",
+      "relation_type": "IS_A",
+      "target_key": "medical_010_마취",
+      "confidence": 0.9
+    },
+    {
+      "source_key": "medical_012_부분마취",
+      "relation_type": "IS_A",
+      "target_key": "medical_010_마취",
+      "confidence": 0.9
+    },
+    {
+      "source_key": "medical_047_양성_종양",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "medical_049_양성_반응",
+      "confidence": 0.9,
+      "note": "둘 다 '양성'이지만 뜻이 다르다. 종양=良性(benign), 검사=陽性(positive). 환자가 '양성이래요'라고 하면 어느 쪽인지 되물을 것."
+    },
+    {
+      "source_key": "medical_047_양성_종양",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "medical_048_악성_종양",
+      "confidence": 0.8
+    },
+    {
+      "source_key": "medical_045_만성",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "medical_046_급성",
+      "confidence": 0.7
+    },
+    {
+      "source_key": "medical_010_마취",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "medical_012_부분마취",
+      "confidence": 0.7,
+      "note": "наркоз는 원래 전신마취. 국소마취를 наркоз라고 하면 의료진이 놀란다."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "lexora-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "UniFFI Swift/iOS bindings for the LEXORA Rust Core Engine"
+
+[lib]
+name = "lexora_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+
+[dependencies]
+lexora-core = { path = "../lexora-core" }
+thiserror.workspace = true
+uniffi = { workspace = true, features = ["cli"] }

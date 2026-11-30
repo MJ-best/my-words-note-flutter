@@ -1,0 +1,15 @@
+[package]
+name = "lexora-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI and interactive lookup shell for testing the LEXORA Rust Core Engine"
+
+[[bin]]
+name = "lexora"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+lexora-core = { path = "../lexora-core" }
+serde_json.workspace = true

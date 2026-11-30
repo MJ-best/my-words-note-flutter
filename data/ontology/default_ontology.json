@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "name": "LEXORA Default Ontology",
+  "description": "Interpreter knowledge ontology defining node types, domains, contexts, relation rules, and offline classification lexicons.",
+  "node_types": [
+    { "id": "CONCEPT", "label_ko": "일반 개념", "label_en": "Concept", "description": "Abstract or technical concept (e.g., Routing, Alignment)" },
+    { "id": "TECHNOLOGY", "label_ko": "기술", "label_en": "Technology", "description": "Protocol, technology, or architecture (e.g., RDMA, ECMP)" },
+    { "id": "TERM", "label_ko": "전문 용어", "label_en": "Term", "description": "Domain-specific terminology (e.g., Convergence, 피고인, 진통제)" },
+    { "id": "ACRONYM", "label_ko": "약어", "label_en": "Acronym", "description": "Abbreviation or initialism (e.g., ECMP, LLM, RDMA)" },
+    { "id": "ENTITY", "label_ko": "개체", "label_en": "Entity", "description": "Named entity or specific referent" },
+    { "id": "ORGANIZATION", "label_ko": "조직", "label_en": "Organization", "description": "Standards body, institution, or company (e.g., ITU, IETF)" },
+    { "id": "PRODUCT", "label_ko": "제품", "label_en": "Product", "description": "Commercial or open-source product" },
+    { "id": "EVENT", "label_ko": "이벤트", "label_en": "Event", "description": "Conference, legal proceeding, or clinical event" },
+    { "id": "PHRASE", "label_ko": "구문", "label_en": "Phrase", "description": "Idiomatic or technical multi-word expression (e.g., on the fly)" },
+    { "id": "PROCESS", "label_ko": "과정", "label_en": "Process", "description": "Workflow, procedure, or pipeline (e.g., Model Training)" },
+    { "id": "METHOD", "label_ko": "방법", "label_en": "Method", "description": "Algorithm, strategy, or technique (e.g., Gradient Descent)" },
+    { "id": "COMPONENT", "label_ko": "구성요소", "label_en": "Component", "description": "Hardware or software component (e.g., Router, Leaf Switch)" }
+  ],
+  "domains": [
+    {
+      "id": "General",
+      "label_ko": "일반",
+      "keywords": ["general", "common", "everyday", "일상", "일반"]
+    },
+    {
+      "id": "IT",
+      "label_ko": "IT · 소프트웨어",
+      "keywords": ["software", "system", "api", "database", "server", "deployment", "latency", "throughput", "software", "배포", "시스템", "서버", "처리량"]
+    },
+    {
+      "id": "Networking",
+      "label_ko": "네트워크",
+      "keywords": ["routing", "switch", "packet", "bgp", "ecmp", "rdma", "spine", "leaf", "topology", "bandwidth", "protocol", "latency", "ethernet", "infiniband", "tcp", "udp", "ip", "vlan", "load balancing", "라우팅", "스위치", "패킷", "토폴로지", "프로토콜", "대역폭", "네트워크"]
+    },
+    {
+      "id": "AI / ML",
+      "label_ko": "AI · 머신러닝",
+      "keywords": ["llm", "model", "training", "inference", "alignment", "embedding", "transformer", "gradient", "token", "neural", "hallucination", "fine-tuning", "rag", "attention", "prompt", "인공지능", "모델", "학습", "추론", "임베딩", "언어 모델"]
+    },
+    {
+      "id": "Cloud",
+      "label_ko": "클라우드",
+      "keywords": ["kubernetes", "container", "cluster", "microservice", "serverless", "region", "availability", "orchestration", "클라우드", "컨테이너", "클러스터"]
+    },
+    {
+      "id": "Cybersecurity",
+      "label_ko": "사이버보안",
+      "keywords": ["encryption", "zero trust", "vulnerability", "authentication", "tls", "firewall", "malware", "phishing", "암호화", "보안", "취약점", "인증"]
+    },
+    {
+      "id": "Finance",
+      "label_ko": "금융",
+      "keywords": ["equity", "bond", "hedge", "liquidity", "yield", "derivative", "inflation", "interest rate", "금리", "유동성", "채권", "주식", "금융"]
+    },
+    {
+      "id": "Business",
+      "label_ko": "비즈니스",
+      "keywords": ["strategy", "stakeholder", "kpi", "okr", "alignment", "roadmap", "governance", "roi", "revenue", "전략", "이해관계자", "정합성", "경영", "협상"]
+    },
+    {
+      "id": "Engineering",
+      "label_ko": "엔지니어링",
+      "keywords": ["tolerance", "calibration", "torque", "actuator", "alignment", "mechanical", "structural", "cad", "공차", "교정", "기계", "부품", "공학"]
+    },
+    {
+      "id": "Law",
+      "label_ko": "법률",
+      "keywords": ["defendant", "plaintiff", "court", "indictment", "verdict", "statute", "negligence", "jurisdiction", "arbitration", "contract", "피고인", "피고", "원고", "법정", "기소", "판결", "계약", "법률", "형사", "민사"]
+    },
+    {
+      "id": "Medicine",
+      "label_ko": "의료",
+      "keywords": ["analgesic", "painkiller", "diagnosis", "anesthesia", "tumor", "benign", "malignant", "symptom", "prescription", "clinical", "blood pressure", "biopsy", "진통제", "마취", "종양", "진단", "처방", "환자", "의료", "증상", "수술"]
+    },
+    {
+      "id": "Manufacturing",
+      "label_ko": "제조",
+      "keywords": ["semiconductor", "wafer", "yield", "fab", "assembly", "supply chain", "qa", "qc", "반도체", "웨이퍼", "수율", "제조", "공정"]
+    },
+    {
+      "id": "Energy",
+      "label_ko": "에너지",
+      "keywords": ["grid", "renewable", "solar", "hydrogen", "battery", "megawatt", "carbon", "전력망", "재생에너지", "배터리", "탄소"]
+    },
+    {
+      "id": "Science",
+      "label_ko": "과학",
+      "keywords": ["hypothesis", "experiment", "quantum", "molecule", "genome", "catalyst", "가설", "실험", "양자", "분자"]
+    },
+    {
+      "id": "Diplomacy",
+      "label_ko": "외교",
+      "keywords": ["treaty", "bilateral", "multilateral", "sanction", "summit", "protocol", "sovereignty", "조약", "양자", "다자", "제재", "정상회담", "외교"]
+    }
+  ],
+  "context_types": [
+    "Technical Meeting",
+    "Conference",
+    "Business Meeting",
+    "Negotiation",
+    "Presentation",
+    "Q&A",
+    "Formal Speech",
+    "Casual Conversation",
+    "Training",
+    "Interview",
+    "환자 설명",
+    "의료진 간",
+    "차트·문서",
+    "진료실 문진",
+    "복약 지도",
+    "수술·시술 동의",
+    "응급",
+    "법정",
+    "경찰 조사",
+    "변호인 상담",
+    "계약서·서면",
+    "행정 민원"
+  ],
+  "relations": [
+    {
+      "id": "ABBREVIATION_OF",
+      "label_ko": "약어",
+      "label_en": "Abbreviation of",
+      "symmetric": false,
+      "inverse_label_ko": "약어 표기",
+      "priority": 100
+    },
+    {
+      "id": "IS_A",
+      "label_ko": "상위 개념",
+      "label_en": "Is a",
+      "symmetric": false,
+      "inverse_label_ko": "하위 개념",
+      "priority": 90
+    },
+    {
+      "id": "PART_OF",
+      "label_ko": "구성 요소",
+      "label_en": "Part of",
+      "symmetric": false,
+      "inverse_label_ko": "포함 요소",
+      "priority": 85
+    },
+    {
+      "id": "CONTRASTS_WITH",
+      "label_ko": "대조 · 혼동 주의",
+      "label_en": "Contrasts with",
+      "symmetric": true,
+      "inverse_label_ko": "대조 · 혼동 주의",
+      "priority": 82
+    },
+    {
+      "id": "USED_FOR",
+      "label_ko": "사용 목적",
+      "label_en": "Used for",
+      "symmetric": false,
+      "inverse_label_ko": "사용 기술",
+      "priority": 78
+    },
+    {
+      "id": "DEPENDS_ON",
+      "label_ko": "의존",
+      "label_en": "Depends on",
+      "symmetric": false,
+      "inverse_label_ko": "기반 대상",
+      "priority": 75
+    },
+    {
+      "id": "CAUSES",
+      "label_ko": "원인",
+      "label_en": "Causes",
+      "symmetric": false,
+      "inverse_label_ko": "원인 요인",
+      "priority": 72
+    },
+    {
+      "id": "TRANSLATED_AS",
+      "label_ko": "번역 대응",
+      "label_en": "Translated as",
+      "symmetric": true,
+      "inverse_label_ko": "번역 대응",
+      "priority": 70
+    },
+    {
+      "id": "RELATED_TO",
+      "label_ko": "관련 개념",
+      "label_en": "Related to",
+      "symmetric": true,
+      "inverse_label_ko": "관련 개념",
+      "priority": 60
+    },
+    {
+      "id": "APPLIES_IN",
+      "label_ko": "적용 분야",
+      "label_en": "Applies in",
+      "symmetric": false,
+      "inverse_label_ko": "적용 개념",
+      "priority": 50
+    }
+  ]
+}

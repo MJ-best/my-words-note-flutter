@@ -1,0 +1,14 @@
+// Shared build configuration for LEXORA (iOS + macOS App Store).
+// Override signing team and bundle prefix locally in apple/Config/Local.xcconfig (gitignored).
+
+LEXORA_BUNDLE_ID_PREFIX = com.lexora
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+SWIFT_VERSION = 5.10
+SWIFT_STRICT_CONCURRENCY = minimal
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+#include? "Local.xcconfig"

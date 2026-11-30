@@ -1,0 +1,4378 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "legal_interpreting",
+  "title": "법률 통역 Knowledge Pack",
+  "description": "법정·경찰 조사·변호인 상담·계약서에서 나오는 표현. 형사와 민사에서 다른 말을 써야 하는 경우를 표시했습니다.",
+  "primary_domain": "Law",
+  "source_type": "LocalKnowledgePack",
+  "verification_status": "Verified",
+  "languages": [
+    "ko",
+    "en",
+    "ja",
+    "ru"
+  ],
+  "concepts": [
+    {
+      "key": "legal_001_피고인",
+      "canonical_name": "피고인",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 피고인: 형사 재판에서 기소된 사람. 민사의 '피고'와 섞어 쓰면 안 된다. · [en] defendant: 영어는 민사·형사 모두 defendant 한 단어. 한국어로 옮길 때 사건 종류를 먼저 확인.",
+      "aliases": [
+        {
+          "text": "피고인",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "형사 재판에서 기소된 사람. 민사의 '피고'와 섞어 쓰면 안 된다."
+        },
+        {
+          "text": "defendant",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정",
+          "note": "영어는 민사·형사 모두 defendant 한 단어. 한국어로 옮길 때 사건 종류를 먼저 확인."
+        },
+        {
+          "text": "the accused",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "영국·호주 등에서 형사 피고인을 가리킬 때."
+        },
+        {
+          "text": "被告人",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "подсудимый",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정",
+          "note": "재판 단계의 피고인. 기소 후 법정에서."
+        },
+        {
+          "text": "обвиняемый",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "situation": "경찰 조사",
+          "note": "기소(обвинение)된 뒤 재판 전까지. 수사 단계에서는 이 말."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "피고인",
+          "register": "legal",
+          "confidence": 0.92,
+          "note": "형사 재판에서 기소된 사람. 민사의 '피고'와 섞어 쓰면 안 된다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "defendant",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "영어는 민사·형사 모두 defendant 한 단어. 한국어로 옮길 때 사건 종류를 먼저 확인."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "the accused",
+          "register": "legal",
+          "confidence": 0.75,
+          "note": "영국·호주 등에서 형사 피고인을 가리킬 때."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "被告人",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "подсудимый",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "재판 단계의 피고인. 기소 후 법정에서."
+        },
+        {
+          "domain": "Law",
+          "situation": "경찰 조사",
+          "language": "ru",
+          "expression": "обвиняемый",
+          "register": "legal",
+          "confidence": 0.75,
+          "note": "기소(обвинение)된 뒤 재판 전까지. 수사 단계에서는 이 말."
+        }
+      ],
+      "examples": [
+        {
+          "language": "ko",
+          "text": "피고인은 진술을 거부할 권리가 있습니다.",
+          "translation": "The defendant has the right to remain silent.",
+          "situation": "형사 법정 · 인정신문"
+        },
+        {
+          "language": "ru",
+          "text": "Подсудимый, встаньте.",
+          "translation": "피고인, 일어서십시오.",
+          "situation": "형사 법정"
+        }
+      ]
+    },
+    {
+      "key": "legal_002_피고",
+      "canonical_name": "피고",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 피고: 민사 소송에서 소를 제기당한 쪽.",
+      "aliases": [
+        {
+          "text": "피고",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "민사 소송에서 소를 제기당한 쪽."
+        },
+        {
+          "text": "defendant",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "被告",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "ответчик",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "피고",
+          "register": "legal",
+          "confidence": 0.92,
+          "note": "민사 소송에서 소를 제기당한 쪽."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "defendant",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "被告",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "ответчик",
+          "register": "legal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_003_원고",
+      "canonical_name": "원고",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (원고 — plaintiff / claimant)",
+      "aliases": [
+        {
+          "text": "원고",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "plaintiff",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "claimant",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "영국 민사 절차의 용어."
+        },
+        {
+          "text": "原告",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "истец",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "원고",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "plaintiff",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "claimant",
+          "register": "legal",
+          "confidence": 0.75,
+          "note": "영국 민사 절차의 용어."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "原告",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "истец",
+          "register": "legal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_004_피의자",
+      "canonical_name": "피의자",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 피의자: 수사 단계. 기소되면 피고인.",
+      "aliases": [
+        {
+          "text": "피의자",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "수사 단계. 기소되면 피고인."
+        },
+        {
+          "text": "용의자",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "언론·일상에서. 법률 문서에서는 피의자."
+        },
+        {
+          "text": "suspect",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "被疑者",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "容疑者",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "언론·구어. 경찰도 입말로는 容疑者를 쓴다."
+        },
+        {
+          "text": "подозреваемый",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "피의자",
+          "register": "legal",
+          "confidence": 0.92,
+          "note": "수사 단계. 기소되면 피고인."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "용의자",
+          "register": "casual",
+          "confidence": 0.78,
+          "note": "언론·일상에서. 법률 문서에서는 피의자."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "suspect",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ja",
+          "expression": "被疑者",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "容疑者",
+          "register": "casual",
+          "confidence": 0.85,
+          "note": "언론·구어. 경찰도 입말로는 容疑者를 쓴다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "подозреваемый",
+          "register": "legal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_005_피해자",
+      "canonical_name": "피해자",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (피해자 — victim) | [потерпевший ↔ жертва] 법정·조서에서는 потерпевший. жертва는 감정적·일반적.",
+      "aliases": [
+        {
+          "text": "피해자",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "victim",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "被害者",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "потерпевший",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정",
+          "note": "형사 절차상 지위로서의 피해자. 조서·판결문·법정."
+        },
+        {
+          "text": "жертва",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.65,
+          "note": "일반적·감정적인 '희생자'. 법정 통역에서는 потерпевший."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "피해자",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "victim",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "被害者",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "потерпевший",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "형사 절차상 지위로서의 피해자. 조서·판결문·법정."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "жертва",
+          "register": "casual",
+          "confidence": 0.65,
+          "note": "일반적·감정적인 '희생자'. 법정 통역에서는 потерпевший."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_006_증인",
+      "canonical_name": "증인",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (증인 — witness)",
+      "aliases": [
+        {
+          "text": "증인",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "witness",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "証人",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "свидетель",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "증인",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "witness",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "証人",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "свидетель",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_007_검사",
+      "canonical_name": "검사",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (검사 — prosecutor / district attorney)",
+      "aliases": [
+        {
+          "text": "검사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "prosecutor",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "district attorney",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "미국 주 검사. 줄여서 DA."
+        },
+        {
+          "text": "検察官",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "検事",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "직급 명칭이지만 법정에서 호칭으로 흔히 쓴다."
+        },
+        {
+          "text": "прокурор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "검사",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "prosecutor",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "district attorney",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "미국 주 검사. 줄여서 DA."
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ja",
+          "expression": "検察官",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "検事",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "직급 명칭이지만 법정에서 호칭으로 흔히 쓴다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "прокурор",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_008_변호사",
+      "canonical_name": "변호사",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (변호사 — lawyer / attorney / counsel) | [адвокат ↔ юрист] адвокат는 자격이 있는 변호사, юрист는 법률 전문가 일반.",
+      "aliases": [
+        {
+          "text": "변호사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "lawyer",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "attorney",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "법정",
+          "note": "미국 법정·문서."
+        },
+        {
+          "text": "counsel",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "situation": "법정",
+          "note": "법정에서 상대 변호인을 부를 때. 'Counsel, approach the bench.'"
+        },
+        {
+          "text": "弁護士",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "弁護人",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정",
+          "note": "형사 절차에서 피고인을 변호하는 지위를 가리킬 때."
+        },
+        {
+          "text": "адвокат",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "자격을 가진 변호사. 형사 변호는 반드시 адвокат."
+        },
+        {
+          "text": "юрист",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "법률 전문가 일반. 변호사 자격이 없어도 юрист. '우리 회사 юрист'는 사내 법무."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "변호사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "lawyer",
+          "register": "casual",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "attorney",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "미국 법정·문서."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "counsel",
+          "register": "legal",
+          "confidence": 0.7,
+          "note": "법정에서 상대 변호인을 부를 때. 'Counsel, approach the bench.'"
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "弁護士",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "弁護人",
+          "register": "legal",
+          "confidence": 0.8,
+          "note": "형사 절차에서 피고인을 변호하는 지위를 가리킬 때."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "адвокат",
+          "register": "formal",
+          "confidence": 0.9,
+          "note": "자격을 가진 변호사. 형사 변호는 반드시 адвокат."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "юрист",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "법률 전문가 일반. 변호사 자격이 없어도 юрист. '우리 회사 юрист'는 사내 법무."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_009_판사",
+      "canonical_name": "판사",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (판사 — judge / Your Honor)",
+      "aliases": [
+        {
+          "text": "판사",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "judge",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "Your Honor",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정",
+          "note": "법정에서 판사를 부를 때."
+        },
+        {
+          "text": "裁判官",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "判事",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "직급명. 호칭으로는 裁判長(재판장)."
+        },
+        {
+          "text": "судья",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "Ваша честь",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정",
+          "note": "러시아 법정에서 판사를 부르는 말."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "판사",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "judge",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "Your Honor",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "법정에서 판사를 부를 때."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "裁判官",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "判事",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "직급명. 호칭으로는 裁判長(재판장)."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "судья",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "Ваша честь",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "러시아 법정에서 판사를 부르는 말."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_010_고소",
+      "canonical_name": "고소",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 고소: 피해자가 처벌을 구하는 것. 제3자가 하면 고발.",
+      "aliases": [
+        {
+          "text": "고소",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "피해자가 처벌을 구하는 것. 제3자가 하면 고발."
+        },
+        {
+          "text": "file a complaint",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "press charges",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "미국 구어. 정식으로는 검사가 기소한다."
+        },
+        {
+          "text": "告訴",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "заявление о преступлении",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "경찰 조사",
+          "note": "경찰에 '고소장'을 내는 것 = подать заявление. 영어 complaint와 달리 жалоба는 불복·민원 쪽 뜻."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "고소",
+          "register": "legal",
+          "confidence": 0.92,
+          "note": "피해자가 처벌을 구하는 것. 제3자가 하면 고발."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "file a complaint",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "press charges",
+          "register": "casual",
+          "confidence": 0.85,
+          "note": "미국 구어. 정식으로는 검사가 기소한다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "告訴",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "경찰 조사",
+          "language": "ru",
+          "expression": "заявление о преступлении",
+          "register": "legal",
+          "confidence": 0.85,
+          "note": "경찰에 '고소장'을 내는 것 = подать заявление. 영어 complaint와 달리 жалоба는 불복·민원 쪽 뜻."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_011_소송",
+      "canonical_name": "소송",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (소송 — lawsuit / litigation)",
+      "aliases": [
+        {
+          "text": "소송",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "lawsuit",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "litigation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "訴訟",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "иск",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "소(訴) 자체. '소를 제기하다' = подать иск."
+        },
+        {
+          "text": "судебный процесс",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "절차로서의 소송."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "소송",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "lawsuit",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "en",
+          "expression": "litigation",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "訴訟",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "иск",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "소(訴) 자체. '소를 제기하다' = подать иск."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "судебный процесс",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "절차로서의 소송."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_012_판결",
+      "canonical_name": "판결",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (판결 — judgment / verdict) | [приговор ↔ решение суда] 형사 판결 приговор / 민사 판결 решение. 바꿔 쓰면 틀린 말이 된다.",
+      "aliases": [
+        {
+          "text": "판결",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "judgment",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "verdict",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "배심원 평결. 판사의 판결은 judgment/ruling."
+        },
+        {
+          "text": "判決",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "приговор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "형사",
+          "note": "형사 판결만 приговор."
+        },
+        {
+          "text": "решение суда",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "민사",
+          "note": "민사·행정 판결은 решение."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "판결",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "judgment",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "verdict",
+          "register": "formal",
+          "confidence": 0.75,
+          "note": "배심원 평결. 판사의 판결은 judgment/ruling."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "判決",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "형사",
+          "language": "ru",
+          "expression": "приговор",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "형사 판결만 приговор."
+        },
+        {
+          "domain": "Law",
+          "situation": "민사",
+          "language": "ru",
+          "expression": "решение суда",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "민사·행정 판결은 решение."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_013_선고",
+      "canonical_name": "선고",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (선고 — sentencing / pronouncement of judgment)",
+      "aliases": [
+        {
+          "text": "선고",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "sentencing",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "형사"
+        },
+        {
+          "text": "pronouncement of judgment",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7
+        },
+        {
+          "text": "宣告",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "言い渡し",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "법정에서 실제로 쓰는 말. 判決の言い渡し."
+        },
+        {
+          "text": "оглашение приговора",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "법정"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "선고",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "형사",
+          "language": "en",
+          "expression": "sentencing",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "pronouncement of judgment",
+          "register": "legal",
+          "confidence": 0.7
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "宣告",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "言い渡し",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "법정에서 실제로 쓰는 말. 判決の言い渡し."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "оглашение приговора",
+          "register": "legal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_014_형",
+      "canonical_name": "형",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (형 — sentence / penalty)",
+      "aliases": [
+        {
+          "text": "형",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "형벌",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "sentence",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "penalty",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7
+        },
+        {
+          "text": "刑",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "наказание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "형",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "형벌",
+          "register": "legal",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "sentence",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "penalty",
+          "register": "formal",
+          "confidence": 0.7
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "刑",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "наказание",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_015_벌금",
+      "canonical_name": "벌금",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (벌금 — fine)",
+      "aliases": [
+        {
+          "text": "벌금",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "fine",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "罰金",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "штраф",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "벌금",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "fine",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "罰金",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "штраф",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_016_징역",
+      "canonical_name": "징역",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (징역 — imprisonment / prison sentence)",
+      "aliases": [
+        {
+          "text": "징역",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "imprisonment",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "prison sentence",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "懲役",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "лишение свободы",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "тюрьма",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "구어. 판결문·법정에서는 лишение свободы."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "징역",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "imprisonment",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "prison sentence",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "懲役",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "лишение свободы",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "тюрьма",
+          "register": "casual",
+          "confidence": 0.6,
+          "note": "구어. 판결문·법정에서는 лишение свободы."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_017_집행유예",
+      "canonical_name": "집행유예",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (집행유예 — suspended sentence / probation)",
+      "aliases": [
+        {
+          "text": "집행유예",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "suspended sentence",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "probation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "미국의 probation은 보호관찰에 가깝다. 집행유예와 완전히 같지 않다."
+        },
+        {
+          "text": "執行猶予",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "условный срок",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "일상·법정 구어 모두."
+        },
+        {
+          "text": "условное осуждение",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "계약서·서면"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "집행유예",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "suspended sentence",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "probation",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "미국의 probation은 보호관찰에 가깝다. 집행유예와 완전히 같지 않다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "執行猶予",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "условный срок",
+          "register": "casual",
+          "confidence": 0.9,
+          "note": "일상·법정 구어 모두."
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "условное осуждение",
+          "register": "legal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_018_보석",
+      "canonical_name": "보석",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (보석 — bail)",
+      "aliases": [
+        {
+          "text": "보석",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "bail",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "保釈",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "залог",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "освобождение под залог. 러시아에서는 드문 제도라 설명이 필요할 때가 있다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "보석",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "bail",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "保釈",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "залог",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "освобождение под залог. 러시아에서는 드문 제도라 설명이 필요할 때가 있다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_019_구속",
+      "canonical_name": "구속",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 구속: 법원 영장으로 신병을 확보하는 것.",
+      "aliases": [
+        {
+          "text": "구속",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "법원 영장으로 신병을 확보하는 것."
+        },
+        {
+          "text": "detention",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "custody",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "'in custody' = 구금 중."
+        },
+        {
+          "text": "勾留",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "기소 전후의 구속. 일본어 拘留는 다른 뜻(형벌)이라 한자 주의."
+        },
+        {
+          "text": "заключение под стражу",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "арест",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "일상어로는 арест. 법률 문서에서는 заключение под стражу."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "구속",
+          "register": "legal",
+          "confidence": 0.92,
+          "note": "법원 영장으로 신병을 확보하는 것."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "detention",
+          "register": "legal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "custody",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "'in custody' = 구금 중."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "勾留",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "기소 전후의 구속. 일본어 拘留는 다른 뜻(형벌)이라 한자 주의."
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "заключение под стражу",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "арест",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "일상어로는 арест. 법률 문서에서는 заключение под стражу."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_020_체포",
+      "canonical_name": "체포",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (체포 — arrest)",
+      "aliases": [
+        {
+          "text": "체포",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "arrest",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "逮捕",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "задержание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "경찰 조사",
+          "note": "경찰이 현장에서 신병을 확보하는 것(최대 48시간). 한국어 '체포'에 해당."
+        },
+        {
+          "text": "арест",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "러시아 법에서 арест는 법원이 결정하는 구금. 영화 때문에 '체포'로 알지만 통역에서는 구분."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "체포",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "arrest",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "逮捕",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "경찰 조사",
+          "language": "ru",
+          "expression": "задержание",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "경찰이 현장에서 신병을 확보하는 것(최대 48시간). 한국어 '체포'에 해당."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "арест",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "러시아 법에서 арест는 법원이 결정하는 구금. 영화 때문에 '체포'로 알지만 통역에서는 구분."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_021_묵비권",
+      "canonical_name": "묵비권",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (묵비권 — right to remain silent)",
+      "aliases": [
+        {
+          "text": "묵비권",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "진술거부권",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "right to remain silent",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "黙秘権",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "право не свидетельствовать против себя",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "헌법 51조. 러시아 경찰·법정에서 고지하는 문구."
+        },
+        {
+          "text": "право хранить молчание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "미국식 미란다 번역. 러시아 절차에서는 51조 표현이 정확."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "묵비권",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "진술거부권",
+          "register": "legal",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "right to remain silent",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "黙秘権",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "право не свидетельствовать против себя",
+          "register": "legal",
+          "confidence": 0.85,
+          "note": "헌법 51조. 러시아 경찰·법정에서 고지하는 문구."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "право хранить молчание",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "미국식 미란다 번역. 러시아 절차에서는 51조 표현이 정확."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_022_진술",
+      "canonical_name": "진술",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (진술 — statement / testimony)",
+      "aliases": [
+        {
+          "text": "진술",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "statement",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "testimony",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정",
+          "note": "법정에서 선서하고 하는 진술."
+        },
+        {
+          "text": "供述",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "경찰 조사",
+          "note": "형사 절차의 진술. 조서 = 供述調書."
+        },
+        {
+          "text": "陳述",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "민사·일반."
+        },
+        {
+          "text": "показания",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "수사·법정에서 하는 진술. 복수형으로 쓴다."
+        },
+        {
+          "text": "заявление",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "서면 신청·성명. 증언의 뜻은 아니다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "진술",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "statement",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "testimony",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "법정에서 선서하고 하는 진술."
+        },
+        {
+          "domain": "Law",
+          "situation": "경찰 조사",
+          "language": "ja",
+          "expression": "供述",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "형사 절차의 진술. 조서 = 供述調書."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "陳述",
+          "register": "formal",
+          "confidence": 0.8,
+          "note": "민사·일반."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "показания",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "수사·법정에서 하는 진술. 복수형으로 쓴다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "заявление",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "서면 신청·성명. 증언의 뜻은 아니다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_023_증거",
+      "canonical_name": "증거",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (증거 — evidence)",
+      "aliases": [
+        {
+          "text": "증거",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "evidence",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "証拠",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "доказательство",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "улика",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "situation": "경찰 조사",
+          "note": "물적 증거·단서. 수사 단계와 구어."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "증거",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "evidence",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "証拠",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "доказательство",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "경찰 조사",
+          "language": "ru",
+          "expression": "улика",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "물적 증거·단서. 수사 단계와 구어."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_024_영장",
+      "canonical_name": "영장",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (영장 — warrant)",
+      "aliases": [
+        {
+          "text": "영장",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "warrant",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "令状",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "ордер",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "영화·구어. 러시아 절차에서는 법원의 постановление(결정)이 영장 역할."
+        },
+        {
+          "text": "постановление суда",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "계약서·서면"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "영장",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "warrant",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "令状",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "ордер",
+          "register": "casual",
+          "confidence": 0.7,
+          "note": "영화·구어. 러시아 절차에서는 법원의 постановление(결정)이 영장 역할."
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "постановление суда",
+          "register": "legal",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_025_기소",
+      "canonical_name": "기소",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (기소 — indictment / prosecution)",
+      "aliases": [
+        {
+          "text": "기소",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "indictment",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "prosecution",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "起訴",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "предъявление обвинения",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "혐의를 정식으로 적용하는 단계."
+        },
+        {
+          "text": "обвинительное заключение",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "situation": "계약서·서면",
+          "note": "공소장에 해당하는 문서."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "기소",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "indictment",
+          "register": "legal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "prosecution",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "起訴",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "предъявление обвинения",
+          "register": "legal",
+          "confidence": 0.8,
+          "note": "혐의를 정식으로 적용하는 단계."
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "обвинительное заключение",
+          "register": "legal",
+          "confidence": 0.75,
+          "note": "공소장에 해당하는 문서."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_026_불기소",
+      "canonical_name": "불기소",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (불기소 — non-prosecution / charges dropped)",
+      "aliases": [
+        {
+          "text": "불기소",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "non-prosecution",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "charges dropped",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "不起訴",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "прекращение уголовного дела",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "отказ в возбуждении уголовного дела",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "애초에 사건을 열지 않는 결정."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "불기소",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "non-prosecution",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "charges dropped",
+          "register": "casual",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "不起訴",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "прекращение уголовного дела",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "отказ в возбуждении уголовного дела",
+          "register": "legal",
+          "confidence": 0.75,
+          "note": "애초에 사건을 열지 않는 결정."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_027_무죄",
+      "canonical_name": "무죄",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (무죄 — not guilty / acquittal)",
+      "aliases": [
+        {
+          "text": "무죄",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "not guilty",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "acquittal",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "無罪",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "невиновен",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "법정"
+        },
+        {
+          "text": "оправдательный приговор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "계약서·서면"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "무죄",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "not guilty",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "acquittal",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "無罪",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "невиновен",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "оправдательный приговор",
+          "register": "legal",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_028_유죄",
+      "canonical_name": "유죄",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (유죄 — guilty / conviction)",
+      "aliases": [
+        {
+          "text": "유죄",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "guilty",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "conviction",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "有罪",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "виновен",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "법정"
+        },
+        {
+          "text": "обвинительный приговор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "계약서·서면"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "유죄",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "guilty",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "conviction",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "有罪",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "виновен",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "обвинительный приговор",
+          "register": "legal",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_029_항소",
+      "canonical_name": "항소",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (항소 — appeal) | [항소 ↔ 상고] 1심→2심 항소, 2심→3심 상고.",
+      "aliases": [
+        {
+          "text": "항소",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "상고",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78,
+          "note": "2심 판결에 대한 불복은 상고."
+        },
+        {
+          "text": "appeal",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "控訴",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "上告",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "최고재판소로의 불복. 한국어 상고에 해당."
+        },
+        {
+          "text": "апелляция",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "кассация",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "상고에 가까운 단계."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "항소",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "상고",
+          "register": "legal",
+          "confidence": 0.78,
+          "note": "2심 판결에 대한 불복은 상고."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "appeal",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "控訴",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "上告",
+          "register": "legal",
+          "confidence": 0.6,
+          "note": "최고재판소로의 불복. 한국어 상고에 해당."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "апелляция",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "кассация",
+          "register": "legal",
+          "confidence": 0.6,
+          "note": "상고에 가까운 단계."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_030_합의",
+      "canonical_name": "합의",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 합의: 형사에서는 피해자와의 합의, 민사에서는 당사자 간 화해. 상대 언어에서는 전혀 다른 말이 된다.",
+      "aliases": [
+        {
+          "text": "합의",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "형사에서는 피해자와의 합의, 민사에서는 당사자 간 화해. 상대 언어에서는 전혀 다른 말이 된다."
+        },
+        {
+          "text": "settlement",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "민사"
+        },
+        {
+          "text": "agreement with the victim",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "situation": "형사",
+          "note": "영미법에는 한국식 형사 합의 제도가 없어 풀어서 설명해야 한다."
+        },
+        {
+          "text": "示談",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "법정 밖 합의. 형사 피해자 합의도 示談."
+        },
+        {
+          "text": "和解",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정",
+          "note": "법원이 관여하는 화해."
+        },
+        {
+          "text": "примирение с потерпевшим",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "형사"
+        },
+        {
+          "text": "мировое соглашение",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "민사"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "합의",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "형사에서는 피해자와의 합의, 민사에서는 당사자 간 화해. 상대 언어에서는 전혀 다른 말이 된다."
+        },
+        {
+          "domain": "Law",
+          "situation": "민사",
+          "language": "en",
+          "expression": "settlement",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "형사",
+          "language": "en",
+          "expression": "agreement with the victim",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "영미법에는 한국식 형사 합의 제도가 없어 풀어서 설명해야 한다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "示談",
+          "register": "formal",
+          "confidence": 0.9,
+          "note": "법정 밖 합의. 형사 피해자 합의도 示談."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "和解",
+          "register": "legal",
+          "confidence": 0.8,
+          "note": "법원이 관여하는 화해."
+        },
+        {
+          "domain": "Law",
+          "situation": "형사",
+          "language": "ru",
+          "expression": "примирение с потерпевшим",
+          "register": "legal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "민사",
+          "language": "ru",
+          "expression": "мировое соглашение",
+          "register": "legal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_031_계약",
+      "canonical_name": "계약",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (계약 — contract / agreement)",
+      "aliases": [
+        {
+          "text": "계약",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "contract",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "agreement",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "契約",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "договор",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "민법상 정식 용어. 모든 계약서는 договор."
+        },
+        {
+          "text": "контракт",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.7,
+          "note": "구어·상업·고용 계약에서. 외국과의 계약 느낌."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "계약",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "contract",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "en",
+          "expression": "agreement",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "契約",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "договор",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "민법상 정식 용어. 모든 계약서는 договор."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "контракт",
+          "register": "formal",
+          "confidence": 0.7,
+          "note": "구어·상업·고용 계약에서. 외국과의 계약 느낌."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_032_손해배상",
+      "canonical_name": "손해배상",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (손해배상 — damages / compensation) | [damages ↔ compensation] damages는 법원이 명하는 배상금, compensation은 넓은 의미의 보상.",
+      "aliases": [
+        {
+          "text": "손해배상",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "damages",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "복수형 damages = 배상금. damage(단수)는 손해 자체."
+        },
+        {
+          "text": "compensation",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "損害賠償",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "возмещение ущерба",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "компенсация",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "손해배상",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "damages",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "복수형 damages = 배상금. damage(단수)는 손해 자체."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "compensation",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "損害賠償",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "возмещение ущерба",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "компенсация",
+          "register": "formal",
+          "confidence": 0.8
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_033_위자료",
+      "canonical_name": "위자료",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 위자료: 정신적 손해에 대한 배상. 이혼 위자료도 여기. 양육비와 다르다.",
+      "aliases": [
+        {
+          "text": "위자료",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "정신적 손해에 대한 배상. 이혼 위자료도 여기. 양육비와 다르다."
+        },
+        {
+          "text": "compensation for emotional distress",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8
+        },
+        {
+          "text": "alimony",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.4,
+          "note": "이혼 후 배우자 부양비. 한국 위자료와 성격이 달라 그대로 쓰면 오해."
+        },
+        {
+          "text": "慰謝料",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "компенсация морального вреда",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "위자료",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "정신적 손해에 대한 배상. 이혼 위자료도 여기. 양육비와 다르다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "compensation for emotional distress",
+          "register": "legal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "alimony",
+          "register": "formal",
+          "confidence": 0.4,
+          "note": "이혼 후 배우자 부양비. 한국 위자료와 성격이 달라 그대로 쓰면 오해."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "慰謝料",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "компенсация морального вреда",
+          "register": "legal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_034_양육비",
+      "canonical_name": "양육비",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ru] алименты: 주로 양육비를 뜻한다. 위자료로 옮기면 안 된다.",
+      "aliases": [
+        {
+          "text": "양육비",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "child support",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "養育費",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "алименты",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "주로 양육비를 뜻한다. 위자료로 옮기면 안 된다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "양육비",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "child support",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "養育費",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "алименты",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "주로 양육비를 뜻한다. 위자료로 옮기면 안 된다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_035_이혼",
+      "canonical_name": "이혼",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (이혼 — divorce)",
+      "aliases": [
+        {
+          "text": "이혼",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "divorce",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "離婚",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "развод",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "расторжение брака",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "계약서·서면"
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "이혼",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "divorce",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "離婚",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "развод",
+          "register": "casual",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "расторжение брака",
+          "register": "legal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_036_상속",
+      "canonical_name": "상속",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (상속 — inheritance)",
+      "aliases": [
+        {
+          "text": "상속",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "inheritance",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "相続",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "наследство",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "note": "상속 재산."
+        },
+        {
+          "text": "наследование",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "상속이라는 절차·제도."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "상속",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "inheritance",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "相続",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "наследство",
+          "register": "formal",
+          "confidence": 0.9,
+          "note": "상속 재산."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "наследование",
+          "register": "legal",
+          "confidence": 0.8,
+          "note": "상속이라는 절차·제도."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_037_유언",
+      "canonical_name": "유언",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (유언 — will)",
+      "aliases": [
+        {
+          "text": "유언",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "유언장",
+          "language": "ko",
+          "alias_type": "SYNONYM",
+          "confidence": 0.78
+        },
+        {
+          "text": "will",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "遺言",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "завещание",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "유언",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "유언장",
+          "register": "formal",
+          "confidence": 0.78
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "will",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "遺言",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "завещание",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_038_선서",
+      "canonical_name": "선서",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ru] присяга: 러시아 법정에서 증인은 선서 대신 허위 진술 책임을 고지받는다(предупреждение об ответственности). 통역인도 마찬가지.",
+      "aliases": [
+        {
+          "text": "선서",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "oath",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "swear in",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "situation": "법정"
+        },
+        {
+          "text": "宣誓",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "присяга",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "note": "러시아 법정에서 증인은 선서 대신 허위 진술 책임을 고지받는다(предупреждение об ответственности). 통역인도 마찬가지."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "선서",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "oath",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "swear in",
+          "register": "formal",
+          "confidence": 0.8
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "宣誓",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "присяга",
+          "register": "formal",
+          "confidence": 0.75,
+          "note": "러시아 법정에서 증인은 선서 대신 허위 진술 책임을 고지받는다(предупреждение об ответственности). 통역인도 마찬가지."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_039_위증",
+      "canonical_name": "위증",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (위증 — perjury)",
+      "aliases": [
+        {
+          "text": "위증",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "perjury",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "偽証",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "лжесвидетельство",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "заведомо ложные показания",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "계약서·서면",
+          "note": "형법 307조 표현."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "위증",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "perjury",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "偽証",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "лжесвидетельство",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "ru",
+          "expression": "заведомо ложные показания",
+          "register": "legal",
+          "confidence": 0.85,
+          "note": "형법 307조 표현."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_040_과실",
+      "canonical_name": "과실",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (과실 — negligence)",
+      "aliases": [
+        {
+          "text": "과실",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "negligence",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "過失",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "неосторожность",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "situation": "형사",
+          "note": "형법상 과실."
+        },
+        {
+          "text": "халатность",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "직무 태만. 공무원·의료진 과실에 자주 쓰는 말."
+        },
+        {
+          "text": "небрежность",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.6,
+          "note": "민사·일상적 부주의."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "과실",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "negligence",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "過失",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "형사",
+          "language": "ru",
+          "expression": "неосторожность",
+          "register": "legal",
+          "confidence": 0.85,
+          "note": "형법상 과실."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "халатность",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "직무 태만. 공무원·의료진 과실에 자주 쓰는 말."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "небрежность",
+          "register": "formal",
+          "confidence": 0.6,
+          "note": "민사·일상적 부주의."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_041_고의",
+      "canonical_name": "고의",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (고의 — intent / willfully)",
+      "aliases": [
+        {
+          "text": "고의",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "intent",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "willfully",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.75,
+          "situation": "계약서·서면"
+        },
+        {
+          "text": "故意",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "умысел",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "умышленно",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "부사형. '고의로' 했다."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "고의",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "intent",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "계약서·서면",
+          "language": "en",
+          "expression": "willfully",
+          "register": "formal",
+          "confidence": 0.75
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "故意",
+          "register": "legal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "умысел",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "умышленно",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "부사형. '고의로' 했다."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_042_정당방위",
+      "canonical_name": "정당방위",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (정당방위 — self-defense)",
+      "aliases": [
+        {
+          "text": "정당방위",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "self-defense",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "正当防衛",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "необходимая оборона",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정",
+          "note": "형법상 정식 용어."
+        },
+        {
+          "text": "самооборона",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.8,
+          "note": "일상어."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "정당방위",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "self-defense",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "正当防衛",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "необходимая оборона",
+          "register": "legal",
+          "confidence": 0.9,
+          "note": "형법상 정식 용어."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "самооборона",
+          "register": "casual",
+          "confidence": 0.8,
+          "note": "일상어."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_043_공소시효",
+      "canonical_name": "공소시효",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (공소시효 — statute of limitations)",
+      "aliases": [
+        {
+          "text": "공소시효",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "statute of limitations",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "公訴時効",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "срок давности",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "공소시효",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "statute of limitations",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "公訴時効",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "срок давности",
+          "register": "formal",
+          "confidence": 0.92
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_044_법정",
+      "canonical_name": "법정",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "Law 통역 핵심 개념 (법정 — courtroom / court)",
+      "aliases": [
+        {
+          "text": "법정",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92
+        },
+        {
+          "text": "courtroom",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "court",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85,
+          "note": "법원·법정 둘 다."
+        },
+        {
+          "text": "法廷",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92
+        },
+        {
+          "text": "зал суда",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9
+        },
+        {
+          "text": "суд",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "법정",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "courtroom",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "court",
+          "register": "formal",
+          "confidence": 0.85,
+          "note": "법원·법정 둘 다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "法廷",
+          "register": "formal",
+          "confidence": 0.92
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "зал суда",
+          "register": "formal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "суд",
+          "register": "formal",
+          "confidence": 0.85
+        }
+      ],
+      "examples": []
+    },
+    {
+      "key": "legal_045_통역인",
+      "canonical_name": "통역인",
+      "node_type": "TERM",
+      "primary_domain": "Law",
+      "secondary_domains": [],
+      "description": "[ko] 통역인: 법정에서의 공식 지위. 영어 interpreter(구두)와 translator(문서)는 구분한다. · [ru] переводчик: 러시아어는 통역·번역 모두 переводчик. 구분하려면 устный/письменный переводчик. | [interpreter ↔ translator] 통역 interpreter / 번역 translator.",
+      "aliases": [
+        {
+          "text": "통역인",
+          "language": "ko",
+          "alias_type": "CANONICAL",
+          "confidence": 0.92,
+          "note": "법정에서의 공식 지위. 영어 interpreter(구두)와 translator(문서)는 구분한다."
+        },
+        {
+          "text": "interpreter",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.95
+        },
+        {
+          "text": "translator",
+          "language": "en",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.4,
+          "note": "문서 번역가. 법정 통역인을 translator라고 하면 정정하는 것이 좋다."
+        },
+        {
+          "text": "通訳人",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.9,
+          "situation": "법정"
+        },
+        {
+          "text": "通訳",
+          "language": "ja",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.85
+        },
+        {
+          "text": "переводчик",
+          "language": "ru",
+          "alias_type": "TRANSLATION",
+          "confidence": 0.92,
+          "note": "러시아어는 통역·번역 모두 переводчик. 구분하려면 устный/письменный переводчик."
+        }
+      ],
+      "contextual_terms": [
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ko",
+          "expression": "통역인",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "법정에서의 공식 지위. 영어 interpreter(구두)와 translator(문서)는 구분한다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "interpreter",
+          "register": "formal",
+          "confidence": 0.95
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "en",
+          "expression": "translator",
+          "register": "formal",
+          "confidence": 0.4,
+          "note": "문서 번역가. 법정 통역인을 translator라고 하면 정정하는 것이 좋다."
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "通訳人",
+          "register": "legal",
+          "confidence": 0.9
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ja",
+          "expression": "通訳",
+          "register": "formal",
+          "confidence": 0.85
+        },
+        {
+          "domain": "Law",
+          "situation": "법정",
+          "language": "ru",
+          "expression": "переводчик",
+          "register": "formal",
+          "confidence": 0.92,
+          "note": "러시아어는 통역·번역 모두 переводчик. 구분하려면 устный/письменный переводчик."
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "relations": [
+    {
+      "source_key": "legal_001_피고인",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_002_피고",
+      "confidence": 0.9,
+      "note": "형사=피고인, 민사=피고. 법정에서 섞어 쓰면 바로 지적받는다."
+    },
+    {
+      "source_key": "legal_004_피의자",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_001_피고인",
+      "confidence": 0.8,
+      "note": "수사 초기 подозреваемый → 혐의 적용 뒤 обвиняемый → 재판 단계 подсудимый. 절차 단계로 말이 바뀐다."
+    },
+    {
+      "source_key": "legal_033_위자료",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_034_양육비",
+      "confidence": 0.9,
+      "note": "위자료는 정신적 손해 배상, 양육비는 자녀 부양. 러시아어 алименты는 양육비."
+    },
+    {
+      "source_key": "legal_020_체포",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_019_구속",
+      "confidence": 0.85,
+      "note": "задержание = 경찰의 현장 체포(48시간), арест = 법원의 구금 결정."
+    },
+    {
+      "source_key": "legal_041_고의",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_040_과실",
+      "confidence": 0.8
+    },
+    {
+      "source_key": "legal_027_무죄",
+      "relation_type": "CONTRASTS_WITH",
+      "target_key": "legal_028_유죄",
+      "confidence": 0.7
+    }
+  ]
+}

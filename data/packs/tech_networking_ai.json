@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "tech_networking_ai",
+  "title": "IT · Networking · AI Interpreting Pack",
+  "description": "Core technology, networking, AI/ML, and business concepts with acronyms, polysemy disambiguation, and ontology relations.",
+  "primary_domain": "Networking",
+  "source_type": "LocalKnowledgePack",
+  "verification_status": "Verified",
+  "languages": ["en", "ko", "ja"],
+  "concepts": [
+    {
+      "key": "ecmp",
+      "canonical_name": "Equal-Cost Multi-Path",
+      "node_type": "TECHNOLOGY",
+      "primary_domain": "Networking",
+      "secondary_domains": ["IT", "Cloud"],
+      "description": "동일한 비용을 가진 여러 경로를 통해 트래픽을 분산하는 라우팅 방식. Routing strategy forwarding packets across multiple best paths of equal metric cost.",
+      "aliases": [
+        { "text": "Equal-Cost Multi-Path", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "ECMP", "language": "en", "alias_type": "ACRONYM", "confidence": 1.0 },
+        { "text": "동일 비용 다중 경로", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.96, "situation": "Technical Meeting", "note": "네트워크 기술 회의 표준 한국어 번역" },
+        { "text": "등비용 다중 경로", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.85, "situation": "Conference", "note": "학술/표준 문서에서 간혹 사용" },
+        { "text": "等コストマルチパス", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.94, "situation": "Technical Meeting" }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "동일 비용 다중 경로", "register": "formal", "confidence": 0.96, "note": "실무 회의에서는 약어 ECMP를 그대로 말하거나 '동일 비용 다중 경로(ECMP)'로 병기" },
+        { "domain": "Networking", "situation": "Conference", "language": "ko", "expression": "등비용 다중 경로", "register": "formal", "confidence": 0.85, "note": "표준화 기구/논문 발표 문맥" }
+      ],
+      "examples": [
+        { "language": "en", "text": "ECMP distributes east-west traffic evenly across all spine switches.", "translation": "ECMP는 모든 스파인 스위치에 걸쳐 동서 트래픽을 균등하게 분산합니다.", "situation": "Technical Meeting" }
+      ]
+    },
+    {
+      "key": "routing_mechanism",
+      "canonical_name": "Routing Mechanism",
+      "node_type": "CONCEPT",
+      "primary_domain": "Networking",
+      "secondary_domains": ["IT"],
+      "description": "네트워크에서 패킷이 목적지까지 이동할 경로를 결정하는 메커니즘. Mechanism selecting paths for traffic across networks.",
+      "aliases": [
+        { "text": "Routing Mechanism", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "Routing", "language": "en", "alias_type": "SYNONYM", "confidence": 0.95 },
+        { "text": "라우팅", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.96, "situation": "Technical Meeting" },
+        { "text": "경로 설정", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.82, "situation": "Presentation" },
+        { "text": "ルーティング", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.95 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "라우팅", "register": "formal", "confidence": 0.96 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "load_balancing",
+      "canonical_name": "Load Balancing",
+      "node_type": "METHOD",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Cloud", "IT"],
+      "description": "트래픽이나 연산 부하를 여러 자원이나 경로에 고르게 나누는 기법. Distributing workload or network traffic across multiple resources.",
+      "aliases": [
+        { "text": "Load Balancing", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "LB", "language": "en", "alias_type": "ACRONYM", "confidence": 0.88 },
+        { "text": "부하 분산", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.96, "situation": "Technical Meeting" },
+        { "text": "로드 밸런싱", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.92, "situation": "Technical Meeting" },
+        { "text": "負荷分散", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.95 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "부하 분산", "register": "formal", "confidence": 0.96 },
+        { "domain": "Cloud", "situation": "Technical Meeting", "language": "ko", "expression": "로드 밸런싱", "register": "casual", "confidence": 0.92 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "hashing",
+      "canonical_name": "Hashing",
+      "node_type": "METHOD",
+      "primary_domain": "Networking",
+      "secondary_domains": ["IT", "Cybersecurity"],
+      "description": "임의 길이의 입력을 고정 길이의 해시 값으로 변환하여 경로 선택이나 검색에 사용하는 기법.",
+      "aliases": [
+        { "text": "Hashing", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "Hash Function", "language": "en", "alias_type": "SYNONYM", "confidence": 0.9 },
+        { "text": "해싱", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 },
+        { "text": "ハッシュ化", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.9 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "해싱", "register": "formal", "confidence": 0.95, "note": "ECMP에서는 5-tuple 기반 해싱으로 플로우 순서를 유지" }
+      ],
+      "examples": []
+    },
+    {
+      "key": "path_distribution",
+      "canonical_name": "Path Distribution",
+      "node_type": "PROCESS",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Cloud"],
+      "description": "데이터 패킷이나 플로우를 다수의 네트워크 경로에 분배하는 과정.",
+      "aliases": [
+        { "text": "Path Distribution", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "경로 분산", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "경로 분산", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "leaf_spine",
+      "canonical_name": "Leaf-Spine Architecture",
+      "node_type": "TECHNOLOGY",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Cloud", "AI / ML"],
+      "description": "모든 리프 스위치가 모든 스파인 스위치와 연결되는 2계층 데이터센터 네트워크 토폴로지.",
+      "aliases": [
+        { "text": "Leaf-Spine Architecture", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "Spine-Leaf", "language": "en", "alias_type": "SYNONYM", "confidence": 0.95 },
+        { "text": "리프-스파인 아키텍처", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 },
+        { "text": "스파인-리프 구조", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.9 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "리프-스파인 아키텍처", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "leaf_switch",
+      "canonical_name": "Leaf Switch",
+      "node_type": "COMPONENT",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Cloud"],
+      "description": "서버·스토리지 등 말단 노드가 직접 접속하는 리프-스파인 네트워크의 액세스 계층 스위치.",
+      "aliases": [
+        { "text": "Leaf Switch", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "ToR Switch", "language": "en", "alias_type": "SYNONYM", "confidence": 0.85 },
+        { "text": "리프 스위치", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.96 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "리프 스위치", "register": "formal", "confidence": 0.96 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "rdma",
+      "canonical_name": "Remote Direct Memory Access",
+      "node_type": "TECHNOLOGY",
+      "primary_domain": "Networking",
+      "secondary_domains": ["AI / ML", "Cloud"],
+      "description": "운영체제 커널과 CPU 개입 없이 한 시스템의 메모리에서 다른 시스템의 메모리로 직접 데이터를 전송하는 초저지연 네트워크 기술.",
+      "aliases": [
+        { "text": "Remote Direct Memory Access", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "RDMA", "language": "en", "alias_type": "ACRONYM", "confidence": 1.0 },
+        { "text": "원격 직접 메모리 접근", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95, "situation": "Technical Meeting", "note": "AI 클러스터·InfiniBand/RoCE 논의에서 자주 등장. 보통 약어 RDMA를 함께 언급" },
+        { "text": "リモートダイレクトメモリアクセス", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "원격 직접 메모리 접근", "register": "formal", "confidence": 0.95 },
+        { "domain": "AI / ML", "situation": "Technical Meeting", "language": "ko", "expression": "RDMA(원격 직접 메모리 접근)", "register": "formal", "confidence": 0.94, "note": "GPU 클러스터 인터커넥트 문맥" }
+      ],
+      "examples": [
+        { "language": "en", "text": "RDMA reduces communication latency during distributed GPU training.", "translation": "RDMA는 분산 GPU 학습 중 통신 지연 시간을 크게 줄여 줍니다.", "situation": "Technical Meeting" }
+      ]
+    },
+    {
+      "key": "convergence",
+      "canonical_name": "Convergence",
+      "node_type": "TERM",
+      "primary_domain": "Networking",
+      "secondary_domains": ["AI / ML", "Science"],
+      "description": "네트워크 토폴로지 변경 후 모든 라우터가 일관된 경로 상태에 도달하거나, 최적화 알고리즘이 안정된 해에 근접하는 현상.",
+      "aliases": [
+        { "text": "Convergence", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "수렴", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.96, "situation": "Technical Meeting" },
+        { "text": "융합", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.78, "situation": "Business Meeting", "note": "산업·기술 융합 문맥일 때는 '수렴'이 아니라 '융합'" },
+        { "text": "収束", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.94 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "수렴", "register": "formal", "confidence": 0.96, "note": "라우팅 테이블이 안정화되는 속도(convergence time = 수렴 시간)" },
+        { "domain": "AI / ML", "situation": "Technical Meeting", "language": "ko", "expression": "수렴", "register": "formal", "confidence": 0.95, "note": "손실 함수가 최솟값에 가까워지는 현상" },
+        { "domain": "Business", "situation": "Presentation", "language": "ko", "expression": "융합", "register": "formal", "confidence": 0.85, "note": "산업/미디어/기술 융합" }
+      ],
+      "examples": []
+    },
+    {
+      "key": "alignment_ai",
+      "canonical_name": "Alignment (AI)",
+      "node_type": "CONCEPT",
+      "primary_domain": "AI / ML",
+      "secondary_domains": ["IT"],
+      "description": "AI 모델이나 시스템의 목표와 행동을 인간의 의도·가치·안전 기준에 맞추는 과정.",
+      "aliases": [
+        { "text": "Alignment", "language": "en", "alias_type": "SYNONYM", "confidence": 0.95 },
+        { "text": "AI Alignment", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "가치 정렬", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.93, "situation": "Conference" },
+        { "text": "정렬", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.9, "situation": "Technical Meeting" },
+        { "text": "アライメント", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "AI / ML", "situation": "Technical Meeting", "language": "ko", "expression": "정렬", "register": "formal", "confidence": 0.92 },
+        { "domain": "AI / ML", "situation": "Conference", "language": "ko", "expression": "가치 정렬", "register": "formal", "confidence": 0.94, "note": "AI 안전·윤리 발표에서는 '가치 정렬'이 의미를 더 명확히 전달" }
+      ],
+      "examples": [
+        { "language": "en", "text": "RLHF is widely used to improve model alignment.", "translation": "RLHF는 모델의 가치 정렬을 개선하는 데 널리 사용됩니다.", "situation": "Conference" }
+      ]
+    },
+    {
+      "key": "alignment_business",
+      "canonical_name": "Alignment (Business)",
+      "node_type": "CONCEPT",
+      "primary_domain": "Business",
+      "secondary_domains": ["General"],
+      "description": "조직의 목표, 전략, 이해관계자 간 방향성과 우선순위를 일치시키는 것.",
+      "aliases": [
+        { "text": "Alignment", "language": "en", "alias_type": "SYNONYM", "confidence": 0.95 },
+        { "text": "Strategic Alignment", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "정합성", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.94, "situation": "Business Meeting" },
+        { "text": "일치", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.9, "situation": "Negotiation" },
+        { "text": "방향성 일치", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.88, "situation": "Presentation" },
+        { "text": "整合性", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "Business", "situation": "Business Meeting", "language": "ko", "expression": "정합성", "register": "formal", "confidence": 0.94, "note": "전략·정책·목표 간 맞물림" },
+        { "domain": "Business", "situation": "Negotiation", "language": "ko", "expression": "일치", "register": "formal", "confidence": 0.9, "note": "이해관계자 간 합의/의견 일치" }
+      ],
+      "examples": [
+        { "language": "en", "text": "We need executive alignment before announcing the Q4 roadmap.", "translation": "4분기 로드맵 발표 전에 경영진 간 방향성 일치가 필요합니다.", "situation": "Business Meeting" }
+      ]
+    },
+    {
+      "key": "alignment_engineering",
+      "canonical_name": "Alignment (Engineering)",
+      "node_type": "PROCESS",
+      "primary_domain": "Engineering",
+      "secondary_domains": ["Manufacturing"],
+      "description": "기계 부품, 광학 장치, 반도체 공정 요소 등의 물리적 위치와 축을 정밀하게 맞추는 조정 작업.",
+      "aliases": [
+        { "text": "Alignment", "language": "en", "alias_type": "SYNONYM", "confidence": 0.95 },
+        { "text": "Mechanical Alignment", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "정렬", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.92 },
+        { "text": "맞춤", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.88, "situation": "Training" },
+        { "text": "축 맞춤", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.86, "situation": "Technical Meeting" }
+      ],
+      "contextual_terms": [
+        { "domain": "Engineering", "situation": "Technical Meeting", "language": "ko", "expression": "정렬", "register": "formal", "confidence": 0.92 },
+        { "domain": "Manufacturing", "situation": "Technical Meeting", "language": "ko", "expression": "맞춤", "register": "formal", "confidence": 0.88 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "alignment_general",
+      "canonical_name": "Alignment (General)",
+      "node_type": "TERM",
+      "primary_domain": "General",
+      "secondary_domains": [],
+      "description": "대상을 일직선이나 기준선에 맞추어 배열하거나 정리하는 것.",
+      "aliases": [
+        { "text": "Alignment", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "배열", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.9 },
+        { "text": "정렬", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "General", "situation": "Casual Conversation", "language": "ko", "expression": "정렬", "register": "casual", "confidence": 0.92 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "llm",
+      "canonical_name": "Large Language Model",
+      "node_type": "TECHNOLOGY",
+      "primary_domain": "AI / ML",
+      "secondary_domains": ["IT"],
+      "description": "방대한 텍스트 말뭉치로 사전 학습되어 자연어 이해와 생성을 수행하는 대규모 신경망 언어 모델.",
+      "aliases": [
+        { "text": "Large Language Model", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "LLM", "language": "en", "alias_type": "ACRONYM", "confidence": 1.0 },
+        { "text": "대규모 언어 모델", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.97, "situation": "Technical Meeting" },
+        { "text": "초거대 언어 모델", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.85, "situation": "Presentation" },
+        { "text": "大規模言語モデル", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.96 }
+      ],
+      "contextual_terms": [
+        { "domain": "AI / ML", "situation": "Technical Meeting", "language": "ko", "expression": "대규모 언어 모델", "register": "formal", "confidence": 0.97 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "deployment",
+      "canonical_name": "Deployment",
+      "node_type": "PROCESS",
+      "primary_domain": "IT",
+      "secondary_domains": ["Cloud", "Business"],
+      "description": "소프트웨어, 모델, 장비 또는 시스템을 실제 운영 환경에 배치하여 가동하는 과정.",
+      "aliases": [
+        { "text": "Deployment", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "배포", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95, "situation": "Technical Meeting" },
+        { "text": "전개", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.88, "situation": "Business Meeting", "note": "인프라·현장 장비·군사/글로벌 확산 문맥에서는 '전개'" },
+        { "text": "デプロイ", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.94 }
+      ],
+      "contextual_terms": [
+        { "domain": "IT", "situation": "Technical Meeting", "language": "ko", "expression": "배포", "register": "formal", "confidence": 0.95 },
+        { "domain": "Business", "situation": "Presentation", "language": "ko", "expression": "전개", "register": "formal", "confidence": 0.88 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "throughput",
+      "canonical_name": "Throughput",
+      "node_type": "TERM",
+      "primary_domain": "Networking",
+      "secondary_domains": ["IT", "Manufacturing"],
+      "description": "단위 시간당 시스템이나 네트워크가 성공적으로 처리·전송하는 데이터 또는 작업의 양.",
+      "aliases": [
+        { "text": "Throughput", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "처리량", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95, "situation": "Technical Meeting" },
+        { "text": "처리율", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.86, "situation": "Conference" },
+        { "text": "スループット", "language": "ja", "alias_type": "TRANSLATION", "confidence": 0.95 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "처리량", "register": "formal", "confidence": 0.95 },
+        { "domain": "Manufacturing", "situation": "Technical Meeting", "language": "ko", "expression": "처리율", "register": "formal", "confidence": 0.88 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "synchronous",
+      "canonical_name": "Synchronous",
+      "node_type": "CONCEPT",
+      "primary_domain": "IT",
+      "secondary_domains": ["Networking"],
+      "description": "요청 후 응답이 완료될 때까지 호출 측이 대기하며 실행 흐름을 맞추는 방식.",
+      "aliases": [
+        { "text": "Synchronous", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "Sync", "language": "en", "alias_type": "ACRONYM", "confidence": 0.88 },
+        { "text": "동기식", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 },
+        { "text": "동기", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "IT", "situation": "Technical Meeting", "language": "ko", "expression": "동기식", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "asynchronous",
+      "canonical_name": "Asynchronous",
+      "node_type": "CONCEPT",
+      "primary_domain": "IT",
+      "secondary_domains": ["Networking"],
+      "description": "작업 완료를 기다리지 않고 다음 처리를 계속 진행하며 완료 시 알림·콜백으로 처리하는 방식.",
+      "aliases": [
+        { "text": "Asynchronous", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "Async", "language": "en", "alias_type": "ACRONYM", "confidence": 0.88 },
+        { "text": "비동기식", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 },
+        { "text": "비동기", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.92 }
+      ],
+      "contextual_terms": [
+        { "domain": "IT", "situation": "Technical Meeting", "language": "ko", "expression": "비동기식", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "topology_change",
+      "canonical_name": "Topology Change",
+      "node_type": "EVENT",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Cloud"],
+      "description": "링크 장애, 스위치 추가·제거 등으로 네트워크 연결 구조가 변경되는 사건.",
+      "aliases": [
+        { "text": "Topology Change", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "토폴로지 변경", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "토폴로지 변경", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "routing_recalculation",
+      "canonical_name": "Routing Recalculation",
+      "node_type": "PROCESS",
+      "primary_domain": "Networking",
+      "secondary_domains": [],
+      "description": "네트워크 상태 변화 이후 라우터가 최적 경로 테이블을 다시 계산하는 과정.",
+      "aliases": [
+        { "text": "Routing Recalculation", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "경로 재계산", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.95 },
+        { "text": "라우팅 재계산", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.9 }
+      ],
+      "contextual_terms": [
+        { "domain": "Networking", "situation": "Technical Meeting", "language": "ko", "expression": "경로 재계산", "register": "formal", "confidence": 0.95 }
+      ],
+      "examples": []
+    },
+    {
+      "key": "itu",
+      "canonical_name": "International Telecommunication Union",
+      "node_type": "ORGANIZATION",
+      "primary_domain": "Networking",
+      "secondary_domains": ["Diplomacy"],
+      "description": "정보통신 기술 표준과 국제 주파수 배분을 관장하는 유엔 산하 국제 전기통신 연합.",
+      "aliases": [
+        { "text": "International Telecommunication Union", "language": "en", "alias_type": "CANONICAL", "confidence": 1.0 },
+        { "text": "ITU", "language": "en", "alias_type": "ACRONYM", "confidence": 1.0 },
+        { "text": "국제전기통신연합", "language": "ko", "alias_type": "TRANSLATION", "confidence": 0.98, "situation": "Conference" }
+      ],
+      "contextual_terms": [
+        { "domain": "Diplomacy", "situation": "Conference", "language": "ko", "expression": "국제전기통신연합", "register": "formal", "confidence": 0.98 }
+      ],
+      "examples": []
+    }
+  ],
+  "relations": [
+    { "source_key": "ecmp", "relation_type": "IS_A", "target_key": "routing_mechanism", "confidence": 0.98, "note": "ECMP는 라우팅 메커니즘의 한 유형" },
+    { "source_key": "ecmp", "relation_type": "RELATED_TO", "target_key": "load_balancing", "confidence": 0.96, "note": "다중 경로를 통한 트래픽 부하 분산" },
+    { "source_key": "ecmp", "relation_type": "DEPENDS_ON", "target_key": "hashing", "confidence": 0.94, "note": "플로우 일관성을 위해 5-tuple 해싱에 의존" },
+    { "source_key": "ecmp", "relation_type": "USED_FOR", "target_key": "path_distribution", "confidence": 0.95, "note": "동일 비용 경로로 트래픽 분산" },
+    { "source_key": "ecmp", "relation_type": "RELATED_TO", "target_key": "leaf_spine", "confidence": 0.93, "note": "리프-스파인 데이터센터 패브릭의 핵심 라우팅 방식" },
+    { "source_key": "leaf_switch", "relation_type": "PART_OF", "target_key": "leaf_spine", "confidence": 0.98, "note": "리프 스위치는 리프-스파인 아키텍처의 구성 요소" },
+    { "source_key": "rdma", "relation_type": "RELATED_TO", "target_key": "throughput", "confidence": 0.92, "note": "초저지연·고처리량 전송 제공" },
+    { "source_key": "rdma", "relation_type": "RELATED_TO", "target_key": "leaf_spine", "confidence": 0.88, "note": "AI 데이터센터 패브릭에서 RoCE/InfiniBand 기반 RDMA 활용" },
+    { "source_key": "rdma", "relation_type": "RELATED_TO", "target_key": "llm", "confidence": 0.86, "note": "대규모 언어 모델 분산 학습 클러스터 인터커넥트 핵심 기술" },
+    { "source_key": "synchronous", "relation_type": "CONTRASTS_WITH", "target_key": "asynchronous", "confidence": 0.99, "note": "호출 측 대기 여부에 따른 대조 개념" },
+    { "source_key": "topology_change", "relation_type": "CAUSES", "target_key": "routing_recalculation", "confidence": 0.96, "note": "토폴로지 변경이 경로 재계산을 유발" },
+    { "source_key": "routing_recalculation", "relation_type": "RELATED_TO", "target_key": "convergence", "confidence": 0.94, "note": "경로 재계산이 끝나 모든 라우터가 합의에 도달하는 상태가 수렴" },
+    { "source_key": "alignment_ai", "relation_type": "RELATED_TO", "target_key": "llm", "confidence": 0.95, "note": "대규모 언어 모델 안전성·지시 따르기 핵심 과제" },
+    { "source_key": "alignment_ai", "relation_type": "CONTRASTS_WITH", "target_key": "alignment_business", "confidence": 0.85, "note": "같은 'Alignment'이지만 AI에서는 가치 정렬, 비즈니스에서는 전략/목표 정합성" },
+    { "source_key": "alignment_business", "relation_type": "CONTRASTS_WITH", "target_key": "alignment_engineering", "confidence": 0.85, "note": "비즈니스 정합성 vs 엔지니어링 물리적 축 맞춤" }
+  ]
+}

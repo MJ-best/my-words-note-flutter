@@ -1,0 +1,6 @@
+// Copy this file to apple/Config/Local.xcconfig (gitignored) and fill in your Apple Developer details
+// before archiving for TestFlight / App Store Connect.
+
+DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+LEXORA_BUNDLE_ID_PREFIX = com.yourname.lexora
+CODE_SIGN_STYLE = Automatic

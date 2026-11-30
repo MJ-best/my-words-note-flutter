@@ -21,3 +21,23 @@ legacy-flutter/build/
 legacy-flutter/.flutter-plugins
 legacy-flutter/.flutter-plugins-dependencies
 e2e-failure-*.png
+
+# Rust
+/target/
+**/*.rs.bk
+
+# Local SQLite databases & backups generated during CLI runs
+*.db
+*.db-wal
+*.db-shm
+*.lexora-backup.json
+
+# Apple (iOS / macOS) build outputs & local signing config
+apple/build/
+apple/*.xcframework/
+apple/Lexora.xcodeproj/
+apple/Generated/
+apple/Config/Local.xcconfig
+*.xcuserdata/
+DerivedData/
+

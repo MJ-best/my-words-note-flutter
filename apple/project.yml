@@ -1,0 +1,138 @@
+name: Lexora
+options:
+  bundleIdPrefix: com.lexora
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+
+targets:
+  Lexora-iOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: LexoraApp
+        excludes:
+          - "Generated/*.h"
+          - "Generated/*.modulemap"
+    settings:
+      base:
+        PRODUCT_NAME: LEXORA
+        PRODUCT_BUNDLE_IDENTIFIER: $(LEXORA_BUNDLE_ID_PREFIX).ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        INFOPLIST_KEY_CFBundleDisplayName: LEXORA
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    entitlements:
+      path: Entitlements/Lexora-iOS.entitlements
+    info:
+      path: Generated/Info-iOS.plist
+      properties:
+        CFBundleDisplayName: LEXORA
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.lexora.backup
+            UTTypeDescription: LEXORA Portable Backup
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - lexorabackup
+          - UTTypeIdentifier: com.lexora.pack
+            UTTypeDescription: LEXORA Knowledge Pack
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - lexorapack
+    dependencies:
+      - framework: LexoraCore.xcframework
+        embed: false
+
+  Lexora-macOS:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: LexoraApp
+        excludes:
+          - "Generated/*.h"
+          - "Generated/*.modulemap"
+    settings:
+      base:
+        PRODUCT_NAME: LEXORA
+        PRODUCT_BUNDLE_IDENTIFIER: $(LEXORA_BUNDLE_ID_PREFIX).macos
+        ARCHS: "$(ARCHS_STANDARD)"
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_KEY_CFBundleDisplayName: LEXORA
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.reference
+    entitlements:
+      path: Entitlements/Lexora-macOS.entitlements
+    info:
+      path: Generated/Info-macOS.plist
+      properties:
+        CFBundleDisplayName: LEXORA
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.reference
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.lexora.backup
+            UTTypeDescription: LEXORA Portable Backup
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - lexorabackup
+          - UTTypeIdentifier: com.lexora.pack
+            UTTypeDescription: LEXORA Knowledge Pack
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - lexorapack
+    dependencies:
+      - framework: LexoraCore.xcframework
+        embed: false
+
+schemes:
+  Lexora-iOS:
+    build:
+      targets:
+        Lexora-iOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+
+  Lexora-macOS:
+    build:
+      targets:
+        Lexora-macOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release

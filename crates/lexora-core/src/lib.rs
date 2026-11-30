@@ -1,0 +1,20 @@
+pub mod backup;
+pub mod engine;
+pub mod error;
+pub mod graph;
+pub mod ingest;
+pub mod model;
+pub mod normalize;
+pub mod ontology;
+pub mod pack;
+pub mod preference;
+pub mod search;
+pub mod storage;
+
+pub use backup::{BackupCounts, BackupManifest};
+pub use engine::LexoraEngine;
+pub use error::{LexoraError, Result};
+pub use ingest::{KnowledgeEnricher, NoopEnricher};
+pub use model::*;
+pub use ontology::Ontology;
+pub use pack::{KnowledgePack, PackImportSummary};

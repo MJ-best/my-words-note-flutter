@@ -1,0 +1,15 @@
+AI Infrastructure & Data Center Networking Technical Briefing
+
+1. Cluster Interconnect Overview
+In large-scale distributed GPU clusters, Remote Direct Memory Access (RDMA) reduces kernel overhead and communication latency during collective operations.
+Equal-Cost Multi-Path (ECMP) distributes traffic across parallel Leaf-Spine paths using 5-tuple hashing.
+Border Gateway Protocol (BGP) is a routing protocol used for exchanging reachability information across autonomous systems and modern leaf-spine fabrics.
+
+2. Lossless Fabric Controls
+Priority Flow Control (PFC) depends on Ethernet pause frames to prevent packet loss on lossless links.
+Explicit Congestion Notification (ECN) is a mechanism that marks packets before buffer exhaustion to trigger rate reduction.
+혼잡 제어(Congestion Control)는 네트워크 큐 지연을 줄이고 높은 처리량을 유지하기 위한 핵심 메커니즘이다.
+
+3. Security & Deployment
+Zero Trust Architecture (ZTA) is a security framework requiring continuous authentication and strict least-privilege access across workloads.
+원격 직접 메모리 접근(RDMA) 기반 클러스터는 분산 학습과 추론 지연 시간을 크게 단축한다.

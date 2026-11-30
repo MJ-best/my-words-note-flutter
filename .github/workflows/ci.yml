@@ -1,0 +1,57 @@
+name: LEXORA CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-core-and-ffi:
+    name: Rust Core, CLI & UniFFI Verification (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run workspace tests
+        run: cargo test --workspace
+      - name: Build lexora-ffi & generate Swift UniFFI bindings
+        run: |
+          cargo build -p lexora-ffi
+          cargo run -p lexora-ffi --bin uniffi-bindgen -- generate \
+            --library target/debug/liblexora_ffi.so \
+            --language swift \
+            --out-dir /tmp/lexora-swift-check
+          test -f /tmp/lexora-swift-check/lexora_ffi.swift
+
+  apple-macos-build:
+    name: Apple XCFramework & SwiftUI macOS Build Check
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios,aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build multiplatform XCFramework & generate Xcode project
+        run: ./scripts/build-apple-xcframework.sh
+      - name: Verify macOS App build (unsigned CI check)
+        run: |
+          xcodebuild \
+            -project apple/Lexora.xcodeproj \
+            -scheme Lexora-macOS \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Verify iOS Simulator App build (unsigned CI check)
+        run: |
+          xcodebuild \
+            -project apple/Lexora.xcodeproj \
+            -scheme Lexora-iOS \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
