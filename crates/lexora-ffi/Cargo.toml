@@ -12,8 +12,12 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 [[bin]]
 name = "uniffi-bindgen"
 path = "src/bin/uniffi_bindgen.rs"
+required-features = ["bindgen-cli"]
+
+[features]
+bindgen-cli = ["uniffi/cli"]
 
 [dependencies]
 lexora-core = { path = "../lexora-core" }
 thiserror.workspace = true
-uniffi = { workspace = true, features = ["cli"] }
+uniffi.workspace = true

@@ -21,26 +21,26 @@ HEADERS_DIR="$OUT_DIR/headers"
 mkdir -p "$OUT_DIR/ios-sim" "$OUT_DIR/macos" "$GENERATED_DIR" "$HEADERS_DIR"
 
 echo "==> Building lexora-ffi for iOS Device (aarch64-apple-ios)..."
-cargo build -p lexora-ffi --release --target aarch64-apple-ios
+cargo build -p lexora-ffi --lib --release --target aarch64-apple-ios
 
 echo "==> Building lexora-ffi for iOS Simulator (arm64 + x86_64)..."
-cargo build -p lexora-ffi --release --target aarch64-apple-ios-sim
-cargo build -p lexora-ffi --release --target x86_64-apple-ios
+cargo build -p lexora-ffi --lib --release --target aarch64-apple-ios-sim
+cargo build -p lexora-ffi --lib --release --target x86_64-apple-ios
 lipo -create \
   "$REPO_ROOT/target/aarch64-apple-ios-sim/release/liblexora_ffi.a" \
   "$REPO_ROOT/target/x86_64-apple-ios/release/liblexora_ffi.a" \
   -output "$OUT_DIR/ios-sim/liblexora_ffi.a"
 
 echo "==> Building lexora-ffi for macOS Universal (arm64 + x86_64)..."
-cargo build -p lexora-ffi --release --target aarch64-apple-darwin
-cargo build -p lexora-ffi --release --target x86_64-apple-darwin
+cargo build -p lexora-ffi --lib --release --target aarch64-apple-darwin
+cargo build -p lexora-ffi --lib --release --target x86_64-apple-darwin
 lipo -create \
   "$REPO_ROOT/target/aarch64-apple-darwin/release/liblexora_ffi.a" \
   "$REPO_ROOT/target/x86_64-apple-darwin/release/liblexora_ffi.a" \
   -output "$OUT_DIR/macos/liblexora_ffi.a"
 
 echo "==> Generating Swift UniFFI bindings..."
-cargo run -p lexora-ffi --bin uniffi-bindgen -- generate \
+cargo run -p lexora-ffi --features bindgen-cli --bin uniffi-bindgen -- generate \
   --library "$REPO_ROOT/target/aarch64-apple-darwin/release/liblexora_ffi.a" \
   --language swift \
   --out-dir "$GENERATED_DIR"

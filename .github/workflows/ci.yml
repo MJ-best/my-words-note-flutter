@@ -18,8 +18,8 @@ jobs:
         run: cargo test --workspace
       - name: Build lexora-ffi & generate Swift UniFFI bindings
         run: |
-          cargo build -p lexora-ffi
-          cargo run -p lexora-ffi --bin uniffi-bindgen -- generate \
+          cargo build -p lexora-ffi --lib
+          cargo run -p lexora-ffi --features bindgen-cli --bin uniffi-bindgen -- generate \
             --library target/debug/liblexora_ffi.so \
             --language swift \
             --out-dir /tmp/lexora-swift-check
