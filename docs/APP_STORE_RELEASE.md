@@ -78,3 +78,10 @@
 - **iPhone 6.9" / 6.7"** (필수): Lookup (`ECMP` / `Alignment` 다의어), Concept Detail (선호 표현 + 관계 + 출처), Documents (PDF 분석), Settings (로컬 백업)
 - **iPad 13"** (iPad 지원 시 필수)
 - **macOS 1280×800 / 2560×1600** (Mac App Store 필수): NavigationSplitView + Lookup + Concept Detail
+
+## App Store 스크린샷 / 아이콘
+
+- 로고 원본: `assets/lexora-logo-1024.png` (제공된 로고 기반, 불투명 RGB) → `AppIcon.appiconset` 전체 크기에 반영
+- 스크린샷: `docs/app-store/screenshots/{iphone,ipad,macos}/` (각 5장)
+  - iPhone 6.9": 1290×2796 · iPad 13": 2064×2752 · macOS: 2560×1600 (모두 RGB, 알파 없음)
+- 재생성: `python3 scripts/generate_appstore_screenshots.py` (google-chrome + Pillow 필요, 크기·모드 자동 검증)
