@@ -154,9 +154,12 @@ PY
   echo "==> Bumped CURRENT_PROJECT_VERSION to $NEW_BUILD in apple/Config/Shared.xcconfig"
 fi
 
-if [[ "$SKIP_RUST" == "false" || ! -d "$APPLE_DIR/LexoraCore.xcframework" || ! -d "$APPLE_DIR/Lexora.xcodeproj" ]]; then
+if [[ "$SKIP_RUST" == "false" || ! -d "$APPLE_DIR/LexoraCore.xcframework" ]]; then
   echo "==> Building LexoraCore.xcframework and regenerating Lexora.xcodeproj..."
   "$REPO_ROOT/scripts/build-apple-xcframework.sh"
+elif command -v xcodegen >/dev/null 2>&1; then
+  echo "==> Regenerating apple/Lexora.xcodeproj from apple/project.yml..."
+  (cd "$APPLE_DIR" && xcodegen generate)
 fi
 
 mkdir -p "$ARCHIVE_DIR" "$EXPORT_DIR"
@@ -190,15 +193,30 @@ archive_target() {
   echo ""
   echo "==> Archiving $scheme ($destination)..."
   rm -rf "$archive_path"
-  xcodebuild \
+  if ! xcodebuild \
     -project "$APPLE_DIR/Lexora.xcodeproj" \
     -scheme "$scheme" \
     -configuration Release \
     -destination "$destination" \
     -archivePath "$archive_path" \
+    DEVELOPMENT_TEAM="$TEAM_ID" \
+    CODE_SIGN_STYLE=Automatic \
     -allowProvisioningUpdates \
+    -allowProvisioningDeviceRegistration \
     ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
-    archive
+    archive; then
+    echo "" >&2
+    echo "============================================================" >&2
+    echo "Archive failed for $scheme ($BUNDLE_PREFIX)." >&2
+    echo "If the error says 'No profiles ... were found', check:" >&2
+    echo "  1) Xcode -> Settings -> Accounts에 Apple Developer 계정이 로그인되어 있는지 확인" >&2
+    echo "  2) open apple/Lexora.xcodeproj 실행 -> 타겟 '$scheme' -> Signing & Capabilities에서" >&2
+    echo "     'Automatically manage signing' 체크 및 Team 선택 후 프로파일 자동 생성 확인" >&2
+    echo "  3) iOS 개발 프로파일 생성을 위해 Apple Developer 계정에 iPhone/iPad가 최소 1대 등록되어 있는지 확인" >&2
+    echo "     (또는 Xcode GUI에서 Product -> Archive를 직접 실행)" >&2
+    echo "============================================================" >&2
+    return 1
+  fi
 
   if [[ "$ARCHIVE_ONLY" == "true" ]]; then
     echo "==> Archive ready (skipped export): $archive_path"
