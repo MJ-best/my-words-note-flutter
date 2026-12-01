@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEXORA — Support & Documentation</title>
+  <style>
+    :root {
+      --blue: #12469a;
+      --blue-dark: #0b2a63;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #eef4ff 0%, #f8fafc 45%, #e6efff 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 28px;
+    }
+    header img {
+      width: 68px; height: 68px; border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(18, 70, 154, 0.16);
+    }
+    h1 { font-size: 30px; color: var(--blue-dark); letter-spacing: 1px; }
+    .tagline { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    h2 { font-size: 19px; color: var(--blue-dark); margin-bottom: 12px; }
+    h3 { font-size: 15px; color: var(--text); margin: 14px 0 4px; }
+    p, li { font-size: 15px; color: var(--muted); }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      background: #e0eaff; color: var(--blue);
+      font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 99px;
+    }
+    footer {
+      text-align: center; margin-top: 28px;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="LEXORA Logo" />
+      <div>
+        <h1>LEXORA</h1>
+        <p class="tagline">Local-first Interpreter Knowledge Assistant · 통역사를 위한 오프라인 지식 보조 앱</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>제품 소개 / Overview</h2>
+      <p>
+        <strong>LEXORA</strong>는 통역사가 네트워크 연결 없이도 전문 용어, 약어, 도메인별 다의어,
+        맥락별 번역 후보, 개념 간 관계를 즉시 조회하고 회의 PDF 자료에서 용어를 자동 추출할 수 있는
+        iPhone · iPad · macOS 로컬 우선 지식 보조 앱입니다.
+      </p>
+      <p style="margin-top: 8px;">
+        LEXORA is a 100% offline, local-first knowledge assistant for professional interpreters on
+        iPhone, iPad, and macOS. All terminology lookup, disambiguation, PDF extraction, and personal
+        preference storage happen locally in SQLite on your device.
+      </p>
+      <div class="pill-row">
+        <span class="pill">100% Offline SQLite</span>
+        <span class="pill">Zero Account Required</span>
+        <span class="pill">PDF Auto-Extraction</span>
+        <span class="pill">iCloud Drive · Google Drive Backup</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>자주 묻는 질문 / FAQ</h2>
+
+      <h3>Q. 데이터는 어디에 저장되나요? / Where is my data stored?</h3>
+      <p>
+        모든 지식 그래프, 개인 선호 표현(★), 가져온 PDF 분석 결과는 기기 내부 로컬 SQLite 데이터베이스에만 저장됩니다.
+        별도 로그인이나 클라우드 서버가 없습니다.
+      </p>
+
+      <h3>Q. 기기를 바꾸거나 백업하려면 어떻게 하나요? / How do I back up or transfer my data?</h3>
+      <p>
+        앱의 <strong>Settings → Export Backup</strong>에서 SHA-256 무결성이 검증된 <code>.lexora-backup.json</code>
+        파일을 iCloud Drive, Google Drive 또는 Mac Finder에 직접 저장하고, 다른 기기에서 <strong>Restore Backup</strong>으로 복원할 수 있습니다.
+      </p>
+
+      <h3>Q. PDF 분석 시 파일이 외부 서버로 전송되나요? / Are PDFs uploaded to a server?</h3>
+      <p>
+        아니요. PDF 텍스트 분석, 약어 및 전문 용어 추출, 기존 개념 자동 연결은 모두 기기 내부 Rust 엔진에서 오프라인으로 수행됩니다.
+      </p>
+
+      <h3>Q. 추가 전문 분야 용어집을 넣을 수 있나요? / Can I import custom domain packs?</h3>
+      <p>
+        네. <strong>Settings → Import External Domain Knowledge Pack (.json)</strong>에서 LEXORA JSON 포맷의
+        도메인 지식 팩을 앱 업데이트 없이 바로 가져올 수 있습니다.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>고객 지원 및 문의 / Support & Contact</h2>
+      <ul>
+        <li>버그 제보 · 기능 요청 (Bug Reports & Feature Requests):
+          <a href="https://github.com/MJ-best/my-words-note-flutter/issues">GitHub Issues</a>
+        </li>
+        <li>개인정보처리방침 (Privacy Policy):
+          <a href="privacy.html">LEXORA Privacy Policy</a>
+        </li>
+        <li>지원 플랫폼 (Supported Platforms): iOS 17+, iPadOS 17+, macOS 14+ (Apple Silicon & Intel)</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 LEXORA · <a href="privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>

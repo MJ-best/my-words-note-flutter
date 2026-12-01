@@ -71,6 +71,16 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                Section("About") {
+                    LabeledContent("Version", value: appVersionDisplay)
+                    if let privacyURL = URL(string: "https://mj-best.github.io/my-words-note-flutter/privacy.html") {
+                        Link("Privacy Policy", destination: privacyURL)
+                    }
+                    if let supportURL = URL(string: "https://mj-best.github.io/my-words-note-flutter/") {
+                        Link("Support & Documentation", destination: supportURL)
+                    }
+                }
             }
             .formStyle(.grouped)
             .navigationTitle("Settings")
@@ -111,6 +121,12 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+
+    private var appVersionDisplay: String {
+        let shortVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(shortVersion) (\(build))"
     }
 
     private func triggerExport() {

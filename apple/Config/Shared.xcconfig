@@ -1,8 +1,16 @@
 // Shared build configuration for LEXORA (iOS + macOS App Store).
-// Override signing team and bundle prefix locally in apple/Config/Local.xcconfig (gitignored).
+// Override signing team and bundle ID locally in apple/Config/Local.xcconfig (gitignored).
+//
+// Universal Purchase (default): iOS and macOS share the same Bundle ID so iPhone, iPad,
+// and Mac appear as one unified app in App Store Connect.
+// To publish iOS and macOS as separate apps, override LEXORA_IOS_BUNDLE_ID and
+// LEXORA_MACOS_BUNDLE_ID individually in apple/Config/Local.xcconfig.
 
-LEXORA_BUNDLE_ID_PREFIX = com.lexora
-MARKETING_VERSION = 0.1.0
+LEXORA_BUNDLE_ID_PREFIX = com.lexora.app
+LEXORA_IOS_BUNDLE_ID = $(LEXORA_BUNDLE_ID_PREFIX)
+LEXORA_MACOS_BUNDLE_ID = $(LEXORA_BUNDLE_ID_PREFIX)
+
+MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 
 SWIFT_VERSION = 5.10

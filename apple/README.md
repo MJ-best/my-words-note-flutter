@@ -16,14 +16,16 @@ Native multiplatform SwiftUI client sharing a single **Rust Core Engine (`Lexora
 ## Quick Start on macOS
 
 ```bash
-# 1. Configure your Apple Developer Team (gitignored)
-cp apple/Config/Local.xcconfig.example apple/Config/Local.xcconfig
+# 1. One-shot setup: installs Apple Rust targets, XcodeGen, apple/Config/Local.xcconfig,
+#    builds LexoraCore.xcframework + Swift bindings, and generates apple/Lexora.xcodeproj
+./scripts/setup-macos-local.sh
 
-# 2. Build multiplatform LexoraCore.xcframework + Swift UniFFI bindings + Lexora.xcodeproj
-./scripts/build-apple-xcframework.sh
-
-# 3. Open in Xcode and run Lexora-iOS or Lexora-macOS
+# 2. Open in Xcode to run on simulator/device
 open apple/Lexora.xcodeproj
+
+# 3. Archive for App Store Connect / TestFlight (opens Xcode Organizer)
+./scripts/archive-and-upload.sh --platform all --archive-only --open-organizer --skip-rust
 ```
 
-See [docs/APP_STORE_RELEASE.md](../docs/APP_STORE_RELEASE.md) for the complete TestFlight and App Store Connect submission checklist.
+See [docs/APP_STORE_RELEASE.md](../docs/APP_STORE_RELEASE.md) and [docs/app-store/METADATA.md](../docs/app-store/METADATA.md) for the complete TestFlight and App Store Connect submission checklist.
+

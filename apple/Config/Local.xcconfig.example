@@ -1,6 +1,14 @@
-// Copy this file to apple/Config/Local.xcconfig (gitignored) and fill in your Apple Developer details
-// before archiving for TestFlight / App Store Connect.
+// Copy this file to apple/Config/Local.xcconfig (gitignored) — or run ./scripts/setup-macos-local.sh
+// and fill in your Apple Developer details before archiving for TestFlight / App Store Connect.
+//
+// Find your Team ID at: https://developer.apple.com/account#MembershipDetailsCard
 
 DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
 LEXORA_BUNDLE_ID_PREFIX = com.yourname.lexora
 CODE_SIGN_STYLE = Automatic
+
+// By default, iOS (iPhone/iPad) and macOS share LEXORA_BUNDLE_ID_PREFIX for a single
+// Universal Purchase app in App Store Connect.
+// Uncomment the two lines below ONLY if you want separate App Store Connect records:
+// LEXORA_IOS_BUNDLE_ID = com.yourname.lexora.ios
+// LEXORA_MACOS_BUNDLE_ID = com.yourname.lexora.macos

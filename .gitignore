@@ -38,6 +38,15 @@ apple/*.xcframework/
 apple/Lexora.xcodeproj/
 apple/Generated/
 apple/Config/Local.xcconfig
+apple/Config/.env.release
+apple/Config/ExportOptions-*.local.plist
 *.xcuserdata/
 DerivedData/
+*.xcarchive/
+*.ipa
+*.pkg
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
 

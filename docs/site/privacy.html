@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEXORA — Privacy Policy / 개인정보처리방침</title>
+  <style>
+    :root {
+      --blue: #12469a;
+      --blue-dark: #0b2a63;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: #f6f8fc;
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px 64px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    header img { width: 52px; height: 52px; border-radius: 12px; }
+    h1 { font-size: 26px; color: var(--blue-dark); }
+    .meta { font-size: 13px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 18px; color: var(--blue-dark); margin: 18px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    p, li { font-size: 15px; color: var(--muted); }
+    ul { padding-left: 20px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="LEXORA Logo" />
+      <div>
+        <h1>LEXORA 개인정보처리방침 / Privacy Policy</h1>
+        <p class="meta">시행일 / Effective Date: 2026-12-01 · <a href="index.html">Support Page</a></p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>한국어 (Korean)</h2>
+      <p>
+        <strong>LEXORA</strong>는 로컬 우선(Local-first) 원칙으로 설계된 통역사 지식 보조 앱입니다.
+        LEXORA는 사용자의 개인정보를 수집, 저장, 판매하거나 외부 서버로 전송하지 않습니다.
+      </p>
+      <ul>
+        <li><strong>수집하는 개인정보 없음:</strong> 계정 생성, 로그인, 이름, 이메일, 위치 정보, 기기 식별자, 사용 통계(Analytics), 광고 추적 데이터를 일체 수집하지 않습니다.</li>
+        <li><strong>100% 기기 내 처리:</strong> 검색 기록, 개인 선호 번역(★), 지식 그래프, 가져온 PDF/텍스트 문서 및 외부 지식 팩 분석은 모두 사용자의 기기 내부 SQLite 데이터베이스에서만 처리됩니다.</li>
+        <li><strong>사용자 주도 파일 백업:</strong> 사용자가 직접 <em>Settings → Export Backup</em> 기능을 통해 백업 파일(<code>.lexora-backup.json</code>)을 iCloud Drive, Google Drive 또는 로컬 저장소로 내보내는 경우, 해당 파일은 사용자가 선택한 저장소 서비스의 개인정보처리방침에 따라 사용자 본인의 계정으로만 저장됩니다. 개발자는 해당 파일에 접근할 수 없습니다.</li>
+        <li><strong>제3자 SDK 및 추적 없음:</strong> LEXORA는 외부 분석 SDK, 광고 SDK, 크래시 수집 서버 또는 외부 AI API를 포함하지 않습니다.</li>
+        <li><strong>데이터 삭제:</strong> 앱 내에서 가져온 문서를 개별 삭제하거나 앱을 기기에서 삭제하면 기기에 저장된 모든 로컬 데이터가 즉시 제거됩니다.</li>
+        <li><strong>문의처:</strong> 개인정보 관련 문의는 <a href="https://github.com/MJ-best/my-words-note-flutter/issues">GitHub Support Issues</a>를 통해 접수하실 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>English</h2>
+      <p>
+        <strong>LEXORA</strong> is a local-first interpreter knowledge assistant designed for complete on-device privacy.
+        LEXORA does <strong>not</strong> collect, store on external servers, sell, or share any personal data.
+      </p>
+      <ul>
+        <li><strong>No Data Collection:</strong> LEXORA requires no account or sign-in and collects no personal identifiers, usage analytics, diagnostics, location data, or advertising identifiers.</li>
+        <li><strong>100% On-Device Processing:</strong> All terminology searches, search history, personal preferred translations, knowledge graph entries, imported PDF/text documents, and Knowledge Packs are processed and stored exclusively in a local SQLite database on your device.</li>
+        <li><strong>User-Initiated Backups:</strong> When you explicitly use <em>Settings → Export Backup</em> to save a portable <code>.lexora-backup.json</code> file via the native Apple Files or Finder sheet (for example, to your personal iCloud Drive or Google Drive), the file is saved solely to the destination you choose and is never accessible to the developer.</li>
+        <li><strong>No Third-Party Tracking or Cloud APIs:</strong> LEXORA contains no third-party analytics, advertising SDKs, tracking libraries, or external cloud AI calls.</li>
+        <li><strong>Data Deletion:</strong> You can delete imported documents directly inside the app or uninstall the app to remove all local data stored on your device.</li>
+        <li><strong>Contact:</strong> For privacy questions, please open an issue at <a href="https://github.com/MJ-best/my-words-note-flutter/issues">GitHub Support Issues</a>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 LEXORA · <a href="index.html">Back to Support</a>
+    </footer>
+  </div>
+</body>
+</html>
