@@ -90,6 +90,23 @@ struct RootContainerView: View {
         } message: {
             Text(store.errorMessage ?? "")
         }
+        .sheet(
+            isPresented: Binding(
+                get: { !store.hasCompletedOnboarding || store.showingSetupSheet },
+                set: { presented in
+                    if !presented {
+                        if !store.hasCompletedOnboarding {
+                            store.completeOnboarding()
+                        } else {
+                            store.showingSetupSheet = false
+                        }
+                    }
+                }
+            )
+        ) {
+            WelcomeSetupSheet()
+                .environmentObject(store)
+        }
     }
 
     #if os(macOS)

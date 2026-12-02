@@ -419,6 +419,8 @@ pub fn search(
 
         let summary = summarize_description(&node.description, 160);
 
+        let top_translations = select_diverse_top_translations(translations, 10);
+
         hits.push(SearchHit {
             node_id: node.id,
             canonical_name: node.canonical_name,
@@ -433,7 +435,7 @@ pub fn search(
             score: (total_score * 1000.0).round() / 1000.0,
             verification_status: node.verification_status,
             preferred_translation,
-            top_translations: translations.into_iter().take(4).collect(),
+            top_translations,
             related_preview,
             source_count,
             polysemy_count: if exact_or_alias_hits > 1 {
@@ -453,7 +455,7 @@ pub fn search(
 
     hits.truncate(options.limit);
 
-    if options.record_history {
+    if options.record_history && !hits.is_empty() {
         let entry = SearchHistoryEntry {
             id: Uuid::new_v4().to_string(),
             query: trimmed.to_string(),
@@ -466,6 +468,36 @@ pub fn search(
     }
 
     Ok(hits)
+}
+
+/// Picks up to `limit` translation candidates ensuring every available language
+/// (`ko`, `en`, `ru`, `ja`, etc.) gets its top candidate included first before
+/// filling remaining slots, so client-side language filtering never misses a language.
+fn select_diverse_top_translations(
+    translations: Vec<TranslationCandidate>,
+    limit: usize,
+) -> Vec<TranslationCandidate> {
+    let mut selected: Vec<TranslationCandidate> = Vec::with_capacity(limit.min(translations.len()));
+    let mut overflow: Vec<TranslationCandidate> = Vec::new();
+    let mut seen_langs: std::collections::HashSet<String> = std::collections::HashSet::new();
+
+    for cand in translations {
+        if cand.is_user_preferred || seen_langs.insert(cand.language.to_lowercase()) {
+            selected.push(cand);
+        } else {
+            overflow.push(cand);
+        }
+    }
+
+    for cand in overflow {
+        if selected.len() >= limit {
+            break;
+        }
+        selected.push(cand);
+    }
+
+    selected.truncate(limit);
+    selected
 }
 
 /// Converts SQLite FTS5 BM25 (lower/more negative = better) into `(0.0, 1.0]`.

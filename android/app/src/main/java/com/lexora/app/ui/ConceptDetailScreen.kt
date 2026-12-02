@@ -36,8 +36,10 @@ fun ConceptDetailScreen(
     onBack: () -> Unit,
     onNavigateConcept: (String) -> Unit
 ) {
+    val uiState by viewModel.uiState.collectAsState()
     var detail by remember(nodeId) { mutableStateOf<FfiConceptDetail?>(null) }
     var expandRelations by remember(nodeId) { mutableStateOf(false) }
+    var showAllLanguages by remember(nodeId) { mutableStateOf(false) }
     var maxHops by remember(nodeId) { mutableStateOf(1) }
     var hop2Nodes by remember(nodeId) { mutableStateOf<List<FfiRelatedConcept>>(emptyList()) }
     var showingAddDialog by remember { mutableStateOf(false) }
@@ -85,6 +87,12 @@ fun ConceptDetailScreen(
                 CircularProgressIndicator()
             }
         } else {
+            val filteredCandidates = remember(d.translations, uiState.selectedLanguages) {
+                com.lexora.app.InterpreterProfileHelpers.filterTranslations(d.translations, uiState.selectedLanguages)
+            }
+            val visibleCandidates = if (showAllLanguages) d.translations else filteredCandidates
+            val hiddenLanguageCount = (d.translations.size - filteredCandidates.size).coerceAtLeast(0)
+
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -174,11 +182,23 @@ fun ConceptDetailScreen(
 
                 // Translation Candidates + ★ Personal Preference
                 item {
-                    Text(
-                        "Translation Candidates",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            "Translation Candidates",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (!showAllLanguages && uiState.selectedLanguages.size < com.lexora.app.InterpreterLanguage.entries.size) {
+                            Text(
+                                "· ${com.lexora.app.InterpreterProfileHelpers.languageSummary(uiState.selectedLanguages)}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                 }
                 item {
                     Card(
@@ -187,7 +207,7 @@ fun ConceptDetailScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
                         Column {
-                            d.translations.forEachIndexed { idx, tr ->
+                            visibleCandidates.forEachIndexed { idx, tr ->
                                 if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                                 Row(
                                     modifier = Modifier
@@ -251,14 +271,31 @@ fun ConceptDetailScreen(
                                     }
                                 }
                             }
+                            if (hiddenLanguageCount > 0) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                TextButton(
+                                    onClick = { showAllLanguages = !showAllLanguages },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        if (showAllLanguages) "선택한 언어만 보기" else "다른 언어 +${hiddenLanguageCount}개 보기",
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             TextButton(
-                                onClick = { showingAddDialog = true },
+                                onClick = {
+                                    customLang = com.lexora.app.InterpreterProfileHelpers
+                                        .orderedLanguages(uiState.selectedLanguages)
+                                        .firstOrNull()?.code ?: "ko"
+                                    showingAddDialog = true
+                                },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Icon(Icons.Outlined.Add, contentDescription = null)
                                 Spacer(Modifier.width(6.dp))
-                                Text("Add personal preferred expression")
+                                Text("나만의 선호 표현 추가")
                             }
                         }
                     }

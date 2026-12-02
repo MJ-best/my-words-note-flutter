@@ -10,18 +10,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lexora.app.BuildConfig
+import com.lexora.app.InterpreterProfileHelpers
 import com.lexora.app.LexoraUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     state: LexoraUiState,
+    onOpenSetup: () -> Unit,
+    onSetShowHomeGuide: (Boolean) -> Unit,
     onExportBackup: (Uri) -> Unit,
     onRestoreBackup: (Uri) -> Unit,
     onImportPack: (Uri) -> Unit,
@@ -63,6 +67,43 @@ fun SettingsScreen(
                             color = LexoraGreen,
                             modifier = Modifier.padding(12.dp)
                         )
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    "통역 프로필 (언어 · 분야)",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            item {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                ) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StatRow("사용 언어", InterpreterProfileHelpers.languageSummary(state.selectedLanguages))
+                        StatRow("통역 분야", InterpreterProfileHelpers.domainSummary(state.selectedDomains))
+                        OutlinedButton(
+                            onClick = onOpenSetup,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("언어 · 통역 분야 · 가이드 다시 설정")
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("홈 화면 빠른 체험 · 가이드 표시", fontSize = 13.sp)
+                            Switch(
+                                checked = state.showHomeGuide,
+                                onCheckedChange = onSetShowHomeGuide
+                            )
+                        }
                     }
                 }
             }

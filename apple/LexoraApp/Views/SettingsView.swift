@@ -20,6 +20,27 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    LabeledContent("사용 언어", value: InterpreterProfileHelpers.languageSummary(for: store.selectedLanguages))
+                    LabeledContent("통역 분야", value: InterpreterProfileHelpers.domainSummary(for: store.selectedDomains))
+                    Button {
+                        store.showingSetupSheet = true
+                    } label: {
+                        Label("언어 · 통역 분야 · 가이드 다시 설정", systemImage: "slider.horizontal.3")
+                    }
+                    Toggle(
+                        "홈 화면 빠른 체험 · 가이드 표시",
+                        isOn: Binding(
+                            get: { store.showHomeGuide },
+                            set: { store.setShowHomeGuide($0) }
+                        )
+                    )
+                } header: {
+                    Text("통역 프로필 (언어 · 분야)")
+                } footer: {
+                    Text("선택한 언어(예: 한·러·영)와 통역 분야(예: 의료·법률)에 맞춰 첫 화면, 검색, 라이브러리, 그래프가 정리됩니다.")
+                }
+
+                Section {
                     Button {
                         triggerExport()
                     } label: {

@@ -178,6 +178,10 @@ else
       echo "==> Detected outdated apple/LexoraCore.xcframework (FFI header changed since last Rust build)."
       echo "==> Rebuilding LexoraCore.xcframework automatically even though --skip-rust was passed..."
       NEED_RUST_REBUILD=true
+    elif [[ -f "$APPLE_DIR/LexoraCore.xcframework/Info.plist" ]] && [[ -n "$(find "$REPO_ROOT/crates" "$REPO_ROOT/data/packs" -type f -newer "$APPLE_DIR/LexoraCore.xcframework/Info.plist" -print -quit 2>/dev/null)" ]]; then
+      echo "==> Detected newer Rust core or Knowledge Pack sources than cached apple/LexoraCore.xcframework."
+      echo "==> Rebuilding LexoraCore.xcframework automatically even though --skip-rust was passed..."
+      NEED_RUST_REBUILD=true
     fi
   fi
 fi

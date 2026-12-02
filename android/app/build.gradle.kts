@@ -26,7 +26,7 @@ android {
         applicationId = resolvedApplicationId
         minSdk = 26
         targetSdk = 35
-        versionCode = (project.findProperty("LEXORA_VERSION_CODE") as String?)?.toIntOrNull() ?: 1
+        versionCode = (project.findProperty("LEXORA_VERSION_CODE") as String?)?.toIntOrNull() ?: 2
         versionName = (project.findProperty("LEXORA_VERSION_NAME") as String?) ?: "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

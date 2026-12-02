@@ -44,6 +44,18 @@ fun LexoraAppRoot(viewModel: LexoraViewModel) {
         )
     }
 
+    if (!uiState.hasCompletedOnboarding || uiState.showingSetupSheet) {
+        WelcomeSetupDialog(
+            state = uiState,
+            onToggleLanguage = viewModel::toggleLanguage,
+            onApplyLanguagePreset = viewModel::applyLanguagePreset,
+            onToggleDomain = viewModel::togglePreferredDomain,
+            onSelectAllDomains = viewModel::selectAllDomains,
+            onComplete = viewModel::completeOnboarding,
+            onDismiss = viewModel::closeSetupSheet
+        )
+    }
+
     val currentConceptId = conceptStack.lastOrNull()
     if (currentConceptId != null) {
         ConceptDetailScreen(
@@ -83,13 +95,16 @@ fun LexoraAppRoot(viewModel: LexoraViewModel) {
                         state = uiState,
                         onQueryChange = viewModel::updateQuery,
                         onSelectDomain = viewModel::selectDomain,
-                        onOpenConcept = { conceptStack.add(it) }
+                        onOpenConcept = { conceptStack.add(it) },
+                        onOpenSetup = viewModel::openSetupSheet,
+                        onSetShowHomeGuide = viewModel::setShowHomeGuide
                     )
                     LexoraTab.Library -> LibraryScreen(
                         state = uiState,
                         onFilterLibrary = viewModel::filterLibrary,
                         onLoadGraph = viewModel::loadGraphSnapshot,
-                        onOpenConcept = { conceptStack.add(it) }
+                        onOpenConcept = { conceptStack.add(it) },
+                        onOpenSetup = viewModel::openSetupSheet
                     )
                     LexoraTab.Documents -> DocumentsScreen(
                         state = uiState,
@@ -98,6 +113,8 @@ fun LexoraAppRoot(viewModel: LexoraViewModel) {
                     )
                     LexoraTab.Settings -> SettingsScreen(
                         state = uiState,
+                        onOpenSetup = viewModel::openSetupSheet,
+                        onSetShowHomeGuide = viewModel::setShowHomeGuide,
                         onExportBackup = viewModel::exportBackupToUri,
                         onRestoreBackup = viewModel::restoreBackupFromUri,
                         onImportPack = viewModel::importPackFromUri,

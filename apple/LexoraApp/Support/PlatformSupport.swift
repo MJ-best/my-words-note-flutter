@@ -97,3 +97,18 @@ extension UTType {
         UTType(exportedAs: "com.lexora.pack", conformingTo: .json)
     }
 }
+
+enum LexoraKeyboard {
+    @MainActor
+    static func dismiss() {
+        #if os(iOS)
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil,
+            from: nil,
+            for: nil
+        )
+        #endif
+    }
+}
+

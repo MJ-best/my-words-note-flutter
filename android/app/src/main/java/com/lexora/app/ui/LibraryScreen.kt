@@ -8,14 +8,18 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lexora.app.InterpreterProfileHelpers
 import com.lexora.app.LexoraUiState
 
 private enum class LibraryFilterMode(val label: String) {
@@ -29,24 +33,44 @@ private enum class LibraryFilterMode(val label: String) {
 @Composable
 fun LibraryScreen(
     state: LexoraUiState,
-    onFilterLibrary: (onlyPreferred: Boolean, onlyFromDocs: Boolean) -> Unit,
+    onFilterLibrary: (onlyPreferred: Boolean, onlyFromDocs: Boolean, respectProfileDomains: Boolean) -> Unit,
     onLoadGraph: (String?) -> Unit,
-    onOpenConcept: (String) -> Unit
+    onOpenConcept: (String) -> Unit,
+    onOpenSetup: () -> Unit
 ) {
     var mode by remember { mutableStateOf(LibraryFilterMode.All) }
-    var graphDomain by remember { mutableStateOf<String?>(null) }
+    var showAllDomains by remember { mutableStateOf(false) }
+    var graphDomain by remember {
+        mutableStateOf(InterpreterProfileHelpers.orderedDomains(state.selectedDomains).firstOrNull()?.rawValue)
+    }
 
-    LaunchedEffect(mode) {
+    LaunchedEffect(state.selectedDomains) {
+        showAllDomains = false
+        val firstSelected = InterpreterProfileHelpers.orderedDomains(state.selectedDomains).firstOrNull()?.rawValue
+        graphDomain = firstSelected
+        if (mode == LibraryFilterMode.Graph) {
+            onLoadGraph(firstSelected)
+        }
+    }
+
+    LaunchedEffect(mode, showAllDomains, state.selectedDomains) {
         when (mode) {
-            LibraryFilterMode.All -> onFilterLibrary(false, false)
-            LibraryFilterMode.Preferred -> onFilterLibrary(true, false)
-            LibraryFilterMode.FromDocs -> onFilterLibrary(false, true)
+            LibraryFilterMode.All -> onFilterLibrary(false, false, !showAllDomains)
+            LibraryFilterMode.Preferred -> onFilterLibrary(true, false, !showAllDomains)
+            LibraryFilterMode.FromDocs -> onFilterLibrary(false, true, !showAllDomains)
             LibraryFilterMode.Graph -> onLoadGraph(graphDomain)
         }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Library", fontWeight = FontWeight.Bold) })
+        TopAppBar(
+            title = { Text("Library", fontWeight = FontWeight.Bold) },
+            actions = {
+                IconButton(onClick = onOpenSetup) {
+                    Icon(Icons.Outlined.Settings, contentDescription = "언어 및 분야 설정")
+                }
+            }
+        )
 
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier
@@ -63,6 +87,44 @@ fun LibraryScreen(
             }
         }
 
+        if (state.selectedDomains.isNotEmpty() && mode != LibraryFilterMode.Graph) {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = if (showAllDomains) "전체 분야 표시 중"
+                        else "분야: ${InterpreterProfileHelpers.domainSummary(state.selectedDomains)}",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = if (showAllDomains) MaterialTheme.colorScheme.onSurfaceVariant
+                        else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(
+                        onClick = { showAllDomains = !showAllDomains },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            if (showAllDomains) "내 분야만" else "전체 보기",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+
         if (mode == LibraryFilterMode.Graph) {
             OntologyGraphExplorer(
                 snapshot = state.graphSnapshot,
@@ -73,6 +135,28 @@ fun LibraryScreen(
                 },
                 onOpenConcept = onOpenConcept
             )
+        } else if (state.libraryItems.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("표시할 용어가 없습니다", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        if (state.selectedDomains.isNotEmpty() && !showAllDomains)
+                            "선택한 통역 분야에 해당하는 항목이 없습니다. 상단에서 '전체 보기'를 눌러 확인할 수 있습니다."
+                        else
+                            "검색에서 ★ 선호 표현을 고정하거나 Documents 탭에서 회의 문서를 추가해 보세요.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -133,3 +217,4 @@ fun LibraryScreen(
         }
     }
 }
+

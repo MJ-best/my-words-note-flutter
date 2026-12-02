@@ -338,6 +338,7 @@ fun ConceptEgoGraphCard(
 fun PolysemyForkCard(
     query: String,
     hits: List<FfiSearchHit>,
+    selectedLanguages: Set<String> = com.lexora.app.InterpreterLanguage.defaultCodes,
     onSelectNode: (String) -> Unit
 ) {
     val branches = hits.take(4)
@@ -405,7 +406,12 @@ fun PolysemyForkCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     branches.forEach { hit ->
-                        val tr = hit.preferredTranslation ?: hit.topTranslations.firstOrNull()?.text ?: hit.canonicalName
+                        val tr = hit.preferredTranslation
+                            ?: com.lexora.app.InterpreterProfileHelpers
+                                .displayTranslationsForCard(hit, selectedLanguages)
+                                .firstOrNull()?.text
+                            ?: hit.topTranslations.firstOrNull()?.text
+                            ?: hit.canonicalName
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -455,7 +461,6 @@ fun OntologyGraphExplorer(
     onDomainChange: (String?) -> Unit,
     onOpenConcept: (String) -> Unit
 ) {
-    val domains = listOf("Networking", "AI / ML", "Business", "Medicine", "Law")
     var onlyContrast by remember { mutableStateOf(false) }
     val nodes = remember(snapshot) { snapshot?.nodes?.take(12).orEmpty() }
     var selectedNodeId by remember(nodes) { mutableStateOf(nodes.firstOrNull()?.nodeId) }
@@ -485,13 +490,13 @@ fun OntologyGraphExplorer(
             FilterChip(
                 selected = selectedDomain == null,
                 onClick = { onDomainChange(null) },
-                label = { Text("All", fontSize = 12.sp) }
+                label = { Text("전체", fontSize = 12.sp) }
             )
-            domains.forEach { dom ->
+            com.lexora.app.InterpreterDomain.entries.forEach { dom ->
                 FilterChip(
-                    selected = selectedDomain == dom,
-                    onClick = { onDomainChange(dom) },
-                    label = { Text(dom, fontSize = 12.sp) }
+                    selected = selectedDomain == dom.rawValue,
+                    onClick = { onDomainChange(dom.rawValue) },
+                    label = { Text(dom.koreanTitle, fontSize = 12.sp) }
                 )
             }
             FilterChip(

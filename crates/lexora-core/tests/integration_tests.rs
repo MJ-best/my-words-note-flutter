@@ -111,7 +111,21 @@ fn test_default_packs_idempotent_and_multilingual_search() {
             "expected '진통제' for query '{query}', got {:?}",
             hits.first().map(|h| &h.canonical_name)
         );
+        // Diverse top_translations must retain ko, en, ru, ja simultaneously for language filtering
+        let langs: std::collections::HashSet<&str> = hits[0]
+            .top_translations
+            .iter()
+            .map(|t| t.language.as_str())
+            .collect();
+        assert!(langs.contains("ko") && langs.contains("en") && langs.contains("ru"));
     }
+
+    // 5. Zero-result partial keystrokes must NOT pollute recent_searches
+    let empty_hits = engine.search("ㄱ", &SearchOptions::default()).unwrap();
+    assert!(empty_hits.is_empty());
+    let recent = engine.recent_searches(20).unwrap();
+    assert!(!recent.iter().any(|h| h.query == "ㄱ"));
+    assert!(recent.iter().any(|h| h.query == "ECMP"));
 }
 
 #[test]

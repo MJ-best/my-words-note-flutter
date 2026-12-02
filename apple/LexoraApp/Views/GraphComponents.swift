@@ -329,6 +329,7 @@ struct ConceptEgoGraphView: View {
 
 /// Minimalist S-curve Sense Fork shown in LookupView when multiple domain senses exist.
 struct PolysemyForkView: View {
+    @EnvironmentObject private var store: LexoraStore
     let query: String
     let hits: [FfiSearchHit]
 
@@ -393,7 +394,10 @@ struct PolysemyForkView: View {
 
                     ForEach(Array(branches.enumerated()), id: \.element.nodeId) { idx, hit in
                         let y = 24 + CGFloat(idx) * rowHeight
-                        let topText = hit.preferredTranslation ?? hit.topTranslations.first?.text ?? hit.canonicalName
+                        let topText = hit.preferredTranslation
+                            ?? store.displayTranslationsForCard(hit: hit).first?.text
+                            ?? hit.topTranslations.first?.text
+                            ?? hit.canonicalName
                         NavigationLink {
                             ConceptDetailView(nodeId: hit.nodeId)
                         } label: {
@@ -438,11 +442,10 @@ struct PolysemyForkView: View {
 struct OntologyGraphExplorerView: View {
     @EnvironmentObject private var store: LexoraStore
     @State private var domainFilter: String? = nil
+    @State private var hasInitializedFilter: Bool = false
     @State private var onlyContrast: Bool = false
     @State private var snapshot: FfiGraphSnapshot?
     @State private var selectedNodeId: String?
-
-    private let domains = ["Networking", "AI / ML", "Business", "Medicine", "Law"]
 
     private var visibleNodes: [FfiGraphNode] {
         Array((snapshot?.nodes ?? []).prefix(14))
@@ -460,9 +463,9 @@ struct OntologyGraphExplorerView: View {
         VStack(spacing: 10) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
-                    domainButton(title: "All", value: nil)
-                    ForEach(domains, id: \.self) { dom in
-                        domainButton(title: dom, value: dom)
+                    domainButton(title: "전체", value: nil)
+                    ForEach(InterpreterDomain.allCases) { dom in
+                        domainButton(title: dom.koreanTitle, value: dom.rawValue)
                     }
                     Divider().frame(height: 16)
                     Button {
@@ -597,7 +600,17 @@ struct OntologyGraphExplorerView: View {
                 }
             }
         }
-        .onAppear { reload() }
+        .onAppear {
+            if !hasInitializedFilter {
+                domainFilter = InterpreterProfileHelpers.orderedDomains(from: store.selectedDomains).first?.rawValue
+                hasInitializedFilter = true
+            }
+            reload()
+        }
+        .onChange(of: store.selectedDomains) { _, newDomains in
+            domainFilter = InterpreterProfileHelpers.orderedDomains(from: newDomains).first?.rawValue
+            reload()
+        }
         .onChange(of: domainFilter) { _, _ in reload() }
     }
 

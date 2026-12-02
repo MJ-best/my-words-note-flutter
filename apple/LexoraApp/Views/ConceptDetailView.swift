@@ -6,6 +6,7 @@ struct ConceptDetailView: View {
 
     @State private var detail: FfiConceptDetail?
     @State private var expandRelations: Bool = false
+    @State private var showAllLanguages: Bool = false
     @State private var showingCustomPreference = false
     @State private var customLang = "ko"
     @State private var customText = ""
@@ -13,6 +14,10 @@ struct ConceptDetailView: View {
     var body: some View {
         Group {
             if let detail {
+                let filteredCandidates = store.filteredTranslations(from: detail.translations)
+                let visibleCandidates = showAllLanguages ? detail.translations : filteredCandidates
+                let hiddenLanguageCount = max(0, detail.translations.count - filteredCandidates.count)
+
                 List {
                     Section {
                         VStack(alignment: .leading, spacing: 8) {
@@ -65,8 +70,8 @@ struct ConceptDetailView: View {
                         }
                     }
 
-                    Section("Translation Candidates") {
-                        ForEach(Array(detail.translations.enumerated()), id: \.offset) { _, tr in
+                    Section {
+                        ForEach(Array(visibleCandidates.enumerated()), id: \.offset) { _, tr in
                             HStack(alignment: .top, spacing: 10) {
                                 VStack(alignment: .leading, spacing: 3) {
                                     HStack(spacing: 6) {
@@ -110,11 +115,30 @@ struct ConceptDetailView: View {
                             }
                         }
 
+                        if hiddenLanguageCount > 0 {
+                            Button {
+                                showAllLanguages.toggle()
+                            } label: {
+                                Text(showAllLanguages ? "선택한 언어만 보기" : "다른 언어 +\(hiddenLanguageCount)개 보기")
+                                    .font(.footnote.weight(.medium))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+
                         Button {
+                            customLang = InterpreterProfileHelpers.orderedLanguages(from: store.selectedLanguages).first?.rawValue ?? "ko"
                             showingCustomPreference = true
                         } label: {
-                            Label("Add personal preferred expression", systemImage: "plus.circle")
+                            Label("나만의 선호 표현 추가", systemImage: "plus.circle")
                                 .font(.subheadline)
+                        }
+                    } header: {
+                        HStack {
+                            Text("Translation Candidates")
+                            if !showAllLanguages && store.selectedLanguages.count < InterpreterLanguage.allCases.count {
+                                Text("· \(InterpreterProfileHelpers.languageSummary(for: store.selectedLanguages))")
+                                    .foregroundStyle(Color.accentColor)
+                            }
                         }
                     }
 
@@ -187,6 +211,7 @@ struct ConceptDetailView: View {
                     }
                 }
                 .lexoraInsetListStyle()
+                .scrollDismissesKeyboard(.interactively)
                 .navigationTitle(detail.canonicalName)
                 .lexoraInlineTitle()
             } else {
@@ -198,12 +223,12 @@ struct ConceptDetailView: View {
             NavigationStack {
                 Form {
                     Picker("Language", selection: $customLang) {
-                        Text("Korean (ko)").tag("ko")
+                        Text("한국어 (ko)").tag("ko")
                         Text("English (en)").tag("en")
-                        Text("Japanese (ja)").tag("ja")
-                        Text("Russian (ru)").tag("ru")
+                        Text("Русский (ru)").tag("ru")
+                        Text("日本語 (ja)").tag("ja")
                     }
-                    TextField("Preferred expression", text: $customText)
+                    TextField("선호 통역 표현 입력", text: $customText)
                 }
                 .formStyle(.grouped)
                 .navigationTitle("Personal Preference")
