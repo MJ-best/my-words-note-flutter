@@ -606,7 +606,7 @@ fileprivate struct FfiConverterString: FfiConverter {
 
 
 /**
- * Thread-safe UniFFI facade exposed to SwiftUI on iOS, iPadOS, and macOS.
+ * Thread-safe UniFFI facade exposed to SwiftUI (iOS/iPadOS/macOS) and Kotlin Compose (Android).
  */
 public protocol LexoraCoreProtocol: AnyObject, Sendable {
     
@@ -615,6 +615,8 @@ public protocol LexoraCoreProtocol: AnyObject, Sendable {
     func exportBackup(outputPath: String) throws  -> FfiBackupManifest
     
     func getConceptDetail(nodeId: String, expandRelations: Bool) throws  -> FfiConceptDetail
+    
+    func getGraphSnapshot(domain: String?, limit: UInt32) throws  -> FfiGraphSnapshot
     
     func importPackFile(filePath: String) throws  -> FfiPackImportSummary
     
@@ -638,11 +640,13 @@ public protocol LexoraCoreProtocol: AnyObject, Sendable {
     
     func stats() throws  -> FfiEngineStats
     
+    func traverseGraph(startNodeId: String, maxDepth: UInt32, maxNodes: UInt32) throws  -> [FfiTraversalNode]
+    
     func verifyBackup(inputPath: String) throws  -> FfiBackupManifest
     
 }
 /**
- * Thread-safe UniFFI facade exposed to SwiftUI on iOS, iPadOS, and macOS.
+ * Thread-safe UniFFI facade exposed to SwiftUI (iOS/iPadOS/macOS) and Kotlin Compose (Android).
  */
 open class LexoraCore: LexoraCoreProtocol, @unchecked Sendable {
     fileprivate let handle: UInt64
@@ -733,6 +737,17 @@ open func getConceptDetail(nodeId: String, expandRelations: Bool)throws  -> FfiC
             self.uniffiCloneHandle(),
         FfiConverterString.lower(nodeId),
         FfiConverterBool.lower(expandRelations),uniffiCallStatus
+    )
+})
+}
+    
+open func getGraphSnapshot(domain: String?, limit: UInt32)throws  -> FfiGraphSnapshot  {
+    return try  FfiConverterTypeFfiGraphSnapshot_lift(try rustCallWithError(FfiConverterTypeFfiLexoraError_lift) {
+        uniffiCallStatus in
+    uniffi_lexora_ffi_fn_method_lexoracore_get_graph_snapshot(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionString.lower(domain),
+        FfiConverterUInt32.lower(limit),uniffiCallStatus
     )
 })
 }
@@ -852,6 +867,18 @@ open func stats()throws  -> FfiEngineStats  {
         uniffiCallStatus in
     uniffi_lexora_ffi_fn_method_lexoracore_stats(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
+open func traverseGraph(startNodeId: String, maxDepth: UInt32, maxNodes: UInt32)throws  -> [FfiTraversalNode]  {
+    return try  FfiConverterSequenceTypeFfiTraversalNode.lift(try rustCallWithError(FfiConverterTypeFfiLexoraError_lift) {
+        uniffiCallStatus in
+    uniffi_lexora_ffi_fn_method_lexoracore_traverse_graph(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(startNodeId),
+        FfiConverterUInt32.lower(maxDepth),
+        FfiConverterUInt32.lower(maxNodes),uniffiCallStatus
     )
 })
 }
@@ -1305,6 +1332,208 @@ public func FfiConverterTypeFfiEngineStats_lift(_ buf: RustBuffer) throws -> Ffi
 #endif
 @Sendable public func FfiConverterTypeFfiEngineStats_lower(_ value: FfiEngineStats) -> RustBuffer {
     return FfiConverterTypeFfiEngineStats.lower(value)
+}
+
+
+public struct FfiGraphEdge: Equatable, Hashable {
+    public var edgeId: String
+    public var sourceId: String
+    public var targetId: String
+    public var relationType: String
+    public var confidence: Double
+    public var verificationStatus: String
+    public var note: String?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(edgeId: String, sourceId: String, targetId: String, relationType: String, confidence: Double, verificationStatus: String, note: String?) {
+        self.edgeId = edgeId
+        self.sourceId = sourceId
+        self.targetId = targetId
+        self.relationType = relationType
+        self.confidence = confidence
+        self.verificationStatus = verificationStatus
+        self.note = note
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension FfiGraphEdge: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFfiGraphEdge: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FfiGraphEdge {
+        return
+            try FfiGraphEdge(
+                edgeId: FfiConverterString.read(from: &buf), 
+                sourceId: FfiConverterString.read(from: &buf), 
+                targetId: FfiConverterString.read(from: &buf), 
+                relationType: FfiConverterString.read(from: &buf), 
+                confidence: FfiConverterDouble.read(from: &buf), 
+                verificationStatus: FfiConverterString.read(from: &buf), 
+                note: FfiConverterOptionString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: FfiGraphEdge, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.edgeId, into: &buf)
+        FfiConverterString.write(value.sourceId, into: &buf)
+        FfiConverterString.write(value.targetId, into: &buf)
+        FfiConverterString.write(value.relationType, into: &buf)
+        FfiConverterDouble.write(value.confidence, into: &buf)
+        FfiConverterString.write(value.verificationStatus, into: &buf)
+        FfiConverterOptionString.write(value.note, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFfiGraphEdge_lift(_ buf: RustBuffer) throws -> FfiGraphEdge {
+    return try FfiConverterTypeFfiGraphEdge.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFfiGraphEdge_lower(_ value: FfiGraphEdge) -> RustBuffer {
+    return FfiConverterTypeFfiGraphEdge.lower(value)
+}
+
+
+public struct FfiGraphNode: Equatable, Hashable {
+    public var nodeId: String
+    public var canonicalName: String
+    public var acronym: String?
+    public var nodeType: String
+    public var primaryDomain: String
+    public var verificationStatus: String
+    public var degree: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(nodeId: String, canonicalName: String, acronym: String?, nodeType: String, primaryDomain: String, verificationStatus: String, degree: UInt32) {
+        self.nodeId = nodeId
+        self.canonicalName = canonicalName
+        self.acronym = acronym
+        self.nodeType = nodeType
+        self.primaryDomain = primaryDomain
+        self.verificationStatus = verificationStatus
+        self.degree = degree
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension FfiGraphNode: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFfiGraphNode: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FfiGraphNode {
+        return
+            try FfiGraphNode(
+                nodeId: FfiConverterString.read(from: &buf), 
+                canonicalName: FfiConverterString.read(from: &buf), 
+                acronym: FfiConverterOptionString.read(from: &buf), 
+                nodeType: FfiConverterString.read(from: &buf), 
+                primaryDomain: FfiConverterString.read(from: &buf), 
+                verificationStatus: FfiConverterString.read(from: &buf), 
+                degree: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: FfiGraphNode, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.nodeId, into: &buf)
+        FfiConverterString.write(value.canonicalName, into: &buf)
+        FfiConverterOptionString.write(value.acronym, into: &buf)
+        FfiConverterString.write(value.nodeType, into: &buf)
+        FfiConverterString.write(value.primaryDomain, into: &buf)
+        FfiConverterString.write(value.verificationStatus, into: &buf)
+        FfiConverterUInt32.write(value.degree, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFfiGraphNode_lift(_ buf: RustBuffer) throws -> FfiGraphNode {
+    return try FfiConverterTypeFfiGraphNode.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFfiGraphNode_lower(_ value: FfiGraphNode) -> RustBuffer {
+    return FfiConverterTypeFfiGraphNode.lower(value)
+}
+
+
+public struct FfiGraphSnapshot: Equatable, Hashable {
+    public var nodes: [FfiGraphNode]
+    public var edges: [FfiGraphEdge]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(nodes: [FfiGraphNode], edges: [FfiGraphEdge]) {
+        self.nodes = nodes
+        self.edges = edges
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension FfiGraphSnapshot: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFfiGraphSnapshot: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FfiGraphSnapshot {
+        return
+            try FfiGraphSnapshot(
+                nodes: FfiConverterSequenceTypeFfiGraphNode.read(from: &buf), 
+                edges: FfiConverterSequenceTypeFfiGraphEdge.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: FfiGraphSnapshot, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeFfiGraphNode.write(value.nodes, into: &buf)
+        FfiConverterSequenceTypeFfiGraphEdge.write(value.edges, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFfiGraphSnapshot_lift(_ buf: RustBuffer) throws -> FfiGraphSnapshot {
+    return try FfiConverterTypeFfiGraphSnapshot.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFfiGraphSnapshot_lower(_ value: FfiGraphSnapshot) -> RustBuffer {
+    return FfiConverterTypeFfiGraphSnapshot.lower(value)
 }
 
 
@@ -1972,6 +2201,60 @@ public func FfiConverterTypeFfiTranslationCandidate_lift(_ buf: RustBuffer) thro
 }
 
 
+public struct FfiTraversalNode: Equatable, Hashable {
+    public var hop: UInt32
+    public var concept: FfiRelatedConcept
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(hop: UInt32, concept: FfiRelatedConcept) {
+        self.hop = hop
+        self.concept = concept
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension FfiTraversalNode: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFfiTraversalNode: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FfiTraversalNode {
+        return
+            try FfiTraversalNode(
+                hop: FfiConverterUInt32.read(from: &buf), 
+                concept: FfiConverterTypeFfiRelatedConcept.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: FfiTraversalNode, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.hop, into: &buf)
+        FfiConverterTypeFfiRelatedConcept.write(value.concept, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFfiTraversalNode_lift(_ buf: RustBuffer) throws -> FfiTraversalNode {
+    return try FfiConverterTypeFfiTraversalNode.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFfiTraversalNode_lower(_ value: FfiTraversalNode) -> RustBuffer {
+    return FfiConverterTypeFfiTraversalNode.lower(value)
+}
+
+
 public struct FfiUserPreference: Equatable, Hashable {
     public var id: String
     public var nodeId: String
@@ -2241,6 +2524,56 @@ fileprivate struct FfiConverterSequenceTypeFfiDocument: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeFfiGraphEdge: FfiConverterRustBuffer {
+    typealias SwiftType = [FfiGraphEdge]
+
+    public static func write(_ value: [FfiGraphEdge], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeFfiGraphEdge.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [FfiGraphEdge] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [FfiGraphEdge]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeFfiGraphEdge.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeFfiGraphNode: FfiConverterRustBuffer {
+    typealias SwiftType = [FfiGraphNode]
+
+    public static func write(_ value: [FfiGraphNode], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeFfiGraphNode.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [FfiGraphNode] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [FfiGraphNode]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeFfiGraphNode.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeFfiLibraryItem: FfiConverterRustBuffer {
     typealias SwiftType = [FfiLibraryItem]
 
@@ -2391,6 +2724,31 @@ fileprivate struct FfiConverterSequenceTypeFfiTranslationCandidate: FfiConverter
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeFfiTraversalNode: FfiConverterRustBuffer {
+    typealias SwiftType = [FfiTraversalNode]
+
+    public static func write(_ value: [FfiTraversalNode], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeFfiTraversalNode.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [FfiTraversalNode] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [FfiTraversalNode]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeFfiTraversalNode.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeFfiUserPreference: FfiConverterRustBuffer {
     typealias SwiftType = [FfiUserPreference]
 
@@ -2437,6 +2795,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_lexora_ffi_checksum_method_lexoracore_get_concept_detail() != 48741) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_lexora_ffi_checksum_method_lexoracore_get_graph_snapshot() != 65264) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_lexora_ffi_checksum_method_lexoracore_import_pack_file() != 45312) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -2468,6 +2829,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_lexora_ffi_checksum_method_lexoracore_stats() != 31428) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_lexora_ffi_checksum_method_lexoracore_traverse_graph() != 35592) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_lexora_ffi_checksum_method_lexoracore_verify_backup() != 294) {

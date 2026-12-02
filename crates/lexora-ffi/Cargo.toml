@@ -3,7 +3,7 @@ name = "lexora-ffi"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "UniFFI Swift/iOS bindings for the LEXORA Rust Core Engine"
+description = "UniFFI Swift (iOS/macOS) & Kotlin (Android) bindings for the LEXORA Rust Core Engine"
 
 [lib]
 name = "lexora_ffi"

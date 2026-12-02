@@ -37,6 +37,26 @@ extension Color {
         Color.gray.opacity(0.10)
         #endif
     }
+
+    static var lexoraCardBackground: Color {
+        #if os(iOS)
+        Color(uiColor: .systemBackground)
+        #elseif os(macOS)
+        Color(nsColor: .textBackgroundColor)
+        #else
+        Color.white
+        #endif
+    }
+
+    static var lexoraHairlineBorder: Color {
+        #if os(iOS)
+        Color(uiColor: .separator)
+        #elseif os(macOS)
+        Color(nsColor: .separatorColor)
+        #else
+        Color.gray.opacity(0.35)
+        #endif
+    }
 }
 
 extension View {

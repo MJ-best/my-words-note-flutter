@@ -126,6 +126,26 @@ final class LexoraStore: ObservableObject {
         }
     }
 
+    func loadGraphSnapshot(domain: String? = nil, limit: UInt32 = 24) -> FfiGraphSnapshot? {
+        guard let core else { return nil }
+        do {
+            return try core.getGraphSnapshot(domain: domain, limit: limit)
+        } catch {
+            errorMessage = error.localizedDescription
+            return nil
+        }
+    }
+
+    func traverseNeighborhood(startNodeId: String, maxDepth: UInt32 = 2, maxNodes: UInt32 = 12) -> [FfiTraversalNode] {
+        guard let core else { return [] }
+        do {
+            return try core.traverseGraph(startNodeId: startNodeId, maxDepth: maxDepth, maxNodes: maxNodes)
+        } catch {
+            errorMessage = error.localizedDescription
+            return []
+        }
+    }
+
     func savePreference(
         nodeId: String,
         language: String,

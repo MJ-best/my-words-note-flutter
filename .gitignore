@@ -50,3 +50,14 @@ DerivedData/
 *.mobileprovision
 *.provisionprofile
 
+# Android build outputs, generated native JNI libs, and Google Play keystore secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/jniLibs/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+
+

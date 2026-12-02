@@ -3,7 +3,7 @@ use crate::backup::{
     BackupManifest,
 };
 use crate::error::Result;
-use crate::graph::{build_concept_detail, traverse_neighborhood};
+use crate::graph::{build_concept_detail, build_graph_snapshot, traverse_neighborhood};
 use crate::ingest::{ingest_document_file, KnowledgeEnricher, NoopEnricher};
 use crate::model::*;
 use crate::ontology::Ontology;
@@ -135,6 +135,14 @@ impl LexoraEngine {
             max_depth,
             max_nodes,
         )
+    }
+
+    pub fn get_graph_snapshot(
+        &self,
+        domain_filter: Option<&str>,
+        limit: usize,
+    ) -> Result<GraphSnapshot> {
+        build_graph_snapshot(&self.storage, domain_filter, limit)
     }
 
     pub fn recent_searches(&self, limit: usize) -> Result<Vec<SearchHistoryEntry>> {

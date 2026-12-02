@@ -1,7 +1,8 @@
 use lexora_core::{
-    BackupManifest, ConceptDetail, Document, EngineStats, IngestionReport, LexoraEngine,
-    LexoraError, LibraryItem, LibraryQuery, PackImportSummary, RelatedConcept, SearchHistoryEntry,
-    SearchHit, SearchOptions, Source, TranslationCandidate, UserPreference,
+    BackupManifest, ConceptDetail, Document, EngineStats, GraphEdgeSummary, GraphNodeSummary,
+    GraphSnapshot, IngestionReport, LexoraEngine, LexoraError, LibraryItem, LibraryQuery,
+    PackImportSummary, RelatedConcept, SearchHistoryEntry, SearchHit, SearchOptions, Source,
+    TranslationCandidate, UserPreference,
 };
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -427,7 +428,78 @@ impl From<PackImportSummary> for FfiPackImportSummary {
     }
 }
 
-/// Thread-safe UniFFI facade exposed to SwiftUI on iOS, iPadOS, and macOS.
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct FfiGraphNode {
+    pub node_id: String,
+    pub canonical_name: String,
+    pub acronym: Option<String>,
+    pub node_type: String,
+    pub primary_domain: String,
+    pub verification_status: String,
+    pub degree: u32,
+}
+
+impl From<GraphNodeSummary> for FfiGraphNode {
+    fn from(v: GraphNodeSummary) -> Self {
+        Self {
+            node_id: v.node_id,
+            canonical_name: v.canonical_name,
+            acronym: v.acronym,
+            node_type: v.node_type.as_str().to_string(),
+            primary_domain: v.primary_domain,
+            verification_status: v.verification_status.as_str().to_string(),
+            degree: v.degree as u32,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct FfiGraphEdge {
+    pub edge_id: String,
+    pub source_id: String,
+    pub target_id: String,
+    pub relation_type: String,
+    pub confidence: f64,
+    pub verification_status: String,
+    pub note: Option<String>,
+}
+
+impl From<GraphEdgeSummary> for FfiGraphEdge {
+    fn from(v: GraphEdgeSummary) -> Self {
+        Self {
+            edge_id: v.edge_id,
+            source_id: v.source_id,
+            target_id: v.target_id,
+            relation_type: v.relation_type.as_str().to_string(),
+            confidence: v.confidence,
+            verification_status: v.verification_status.as_str().to_string(),
+            note: v.note,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct FfiGraphSnapshot {
+    pub nodes: Vec<FfiGraphNode>,
+    pub edges: Vec<FfiGraphEdge>,
+}
+
+impl From<GraphSnapshot> for FfiGraphSnapshot {
+    fn from(v: GraphSnapshot) -> Self {
+        Self {
+            nodes: v.nodes.into_iter().map(Into::into).collect(),
+            edges: v.edges.into_iter().map(Into::into).collect(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct FfiTraversalNode {
+    pub hop: u32,
+    pub concept: FfiRelatedConcept,
+}
+
+/// Thread-safe UniFFI facade exposed to SwiftUI (iOS/iPadOS/macOS) and Kotlin Compose (Android).
 #[derive(uniffi::Object)]
 pub struct LexoraCore {
     inner: Mutex<LexoraEngine>,
@@ -492,6 +564,37 @@ impl LexoraCore {
         let guard = self.lock()?;
         let detail = guard.get_concept_detail(&node_id, expand_relations)?;
         Ok(detail.into())
+    }
+
+    pub fn get_graph_snapshot(
+        &self,
+        domain: Option<String>,
+        limit: u32,
+    ) -> Result<FfiGraphSnapshot, FfiLexoraError> {
+        let guard = self.lock()?;
+        let snapshot = guard.get_graph_snapshot(domain.as_deref(), limit.max(1) as usize)?;
+        Ok(snapshot.into())
+    }
+
+    pub fn traverse_graph(
+        &self,
+        start_node_id: String,
+        max_depth: u32,
+        max_nodes: u32,
+    ) -> Result<Vec<FfiTraversalNode>, FfiLexoraError> {
+        let guard = self.lock()?;
+        let items = guard.traverse_graph(
+            &start_node_id,
+            max_depth.clamp(1, 3) as usize,
+            max_nodes.clamp(1, 32) as usize,
+        )?;
+        Ok(items
+            .into_iter()
+            .map(|(hop, c)| FfiTraversalNode {
+                hop: hop as u32,
+                concept: c.into(),
+            })
+            .collect())
     }
 
     pub fn set_preferred_translation(

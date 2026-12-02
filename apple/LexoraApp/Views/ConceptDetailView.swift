@@ -16,24 +16,53 @@ struct ConceptDetailView: View {
                 List {
                     Section {
                         VStack(alignment: .leading, spacing: 8) {
-                            HStack {
+                            HStack(spacing: 6) {
                                 Text(detail.primaryDomain)
                                     .font(.caption.weight(.semibold))
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 3)
                                     .background(Color.accentColor.opacity(0.14))
                                     .clipShape(Capsule())
-                                Text(detail.nodeType)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                HStack(spacing: 4) {
+                                    Circle()
+                                        .fill(OntologyStyle.nodeColor(for: detail.nodeType))
+                                        .frame(width: 6, height: 6)
+                                    Text(detail.nodeType)
+                                        .font(.caption.monospaced())
+                                        .foregroundStyle(.secondary)
+                                }
                                 Spacer()
                                 VerificationBadge(status: detail.verificationStatus)
+                            }
+                            if !detail.broaderConcepts.isEmpty {
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 6) {
+                                        ForEach(detail.broaderConcepts, id: \.edgeId) { parent in
+                                            NavigationLink {
+                                                ConceptDetailView(nodeId: parent.nodeId)
+                                            } label: {
+                                                Text("\(OntologyStyle.shortPredicate(parent.relationType)): \(parent.canonicalName)")
+                                                    .font(.caption.weight(.medium))
+                                                    .foregroundStyle(Color.accentColor)
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
+                                    }
+                                }
                             }
                             Text(detail.description)
                                 .font(.body)
                                 .textSelection(.enabled)
                         }
                         .padding(.vertical, 4)
+                    }
+
+                    if !detail.relatedConcepts.isEmpty {
+                        Section {
+                            ConceptEgoGraphView(detail: detail)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                                .listRowBackground(Color.clear)
+                        }
                     }
 
                     Section("Translation Candidates") {

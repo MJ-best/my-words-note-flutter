@@ -273,6 +273,11 @@ RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_export_backup(uint64_t ptr, Ru
 RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_get_concept_detail(uint64_t ptr, RustBuffer node_id, int8_t expand_relations, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_GET_GRAPH_SNAPSHOT
+#define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_GET_GRAPH_SNAPSHOT
+RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_get_graph_snapshot(uint64_t ptr, RustBuffer domain, uint32_t limit, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_IMPORT_PACK_FILE
 #define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_IMPORT_PACK_FILE
 RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_import_pack_file(uint64_t ptr, RustBuffer file_path, RustCallStatus *_Nonnull out_status
@@ -326,6 +331,11 @@ RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_set_preferred_translation(uint
 #ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_STATS
 #define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_STATS
 RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_stats(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_TRAVERSE_GRAPH
+#define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_TRAVERSE_GRAPH
+RustBuffer uniffi_lexora_ffi_fn_method_lexoracore_traverse_graph(uint64_t ptr, RustBuffer start_node_id, uint32_t max_depth, uint32_t max_nodes, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_FN_METHOD_LEXORACORE_VERIFY_BACKUP
@@ -611,6 +621,12 @@ uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_get_concept_detail(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_GET_GRAPH_SNAPSHOT
+#define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_GET_GRAPH_SNAPSHOT
+uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_get_graph_snapshot(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_IMPORT_PACK_FILE
 #define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_IMPORT_PACK_FILE
 uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_import_pack_file(void
@@ -674,6 +690,12 @@ uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_set_preferred_translation(
 #ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_STATS
 #define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_STATS
 uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_stats(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_TRAVERSE_GRAPH
+#define UNIFFI_FFIDEF_UNIFFI_LEXORA_FFI_CHECKSUM_METHOD_LEXORACORE_TRAVERSE_GRAPH
+uint16_t uniffi_lexora_ffi_checksum_method_lexoracore_traverse_graph(void
     
 );
 #endif

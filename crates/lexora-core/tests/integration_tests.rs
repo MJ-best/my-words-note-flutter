@@ -216,6 +216,12 @@ fn test_graph_traversal_cycle_safe_and_core_relation_cap() {
         assert_ne!(rel.node_id, ecmp.node.id);
     }
     assert!(traversed.len() >= 5);
+
+    // Graph snapshot prioritizes connected ontology nodes and preserves edges between them
+    let snap = engine.get_graph_snapshot(Some("Networking"), 20).unwrap();
+    assert!(snap.nodes.len() >= 5);
+    assert!(!snap.edges.is_empty());
+    assert!(snap.edges.iter().any(|e| e.relation_type == RelationType::IsA));
 }
 
 #[test]

@@ -132,13 +132,12 @@ struct LookupView: View {
     private var resultsList: some View {
         List {
             if let first = store.searchHits.first, first.polysemyCount > 1 {
-                HStack(spacing: 8) {
-                    Image(systemName: "arrow.triangle.branch")
-                        .foregroundStyle(.orange)
-                    Text("Multiple senses (\(first.polysemyCount)) — check domain context")
-                        .font(.caption.weight(.medium))
-                }
-                .listRowBackground(Color.orange.opacity(0.1))
+                PolysemyForkView(
+                    query: store.query.trimmingCharacters(in: .whitespacesAndNewlines),
+                    hits: store.searchHits
+                )
+                .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                .listRowSeparator(.hidden)
             }
 
             ForEach(store.searchHits, id: \.nodeId) { hit in
@@ -158,9 +157,13 @@ struct LookupCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .center, spacing: 6) {
+                Circle()
+                    .fill(OntologyStyle.nodeColor(for: hit.nodeType))
+                    .frame(width: 7, height: 7)
                 Text(hit.acronym ?? hit.canonicalName)
                     .font(.headline)
+                    .fixedSize(horizontal: true, vertical: false)
                 if hit.acronym != nil {
                     Text(hit.canonicalName)
                         .font(.subheadline)
@@ -197,12 +200,18 @@ struct LookupCardView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(hit.relatedPreview.prefix(4), id: \.edgeId) { rel in
-                            Text(rel.canonicalName)
-                                .font(.caption2)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 3)
-                                .background(Color.lexoraSecondaryFill)
-                                .clipShape(RoundedRectangle(cornerRadius: 6))
+                            let isContrast = OntologyStyle.isContrast(rel.relationType)
+                            HStack(spacing: 4) {
+                                Text(OntologyStyle.shortPredicate(rel.relationType))
+                                    .foregroundStyle(isContrast ? .orange : .secondary)
+                                Text(rel.canonicalName)
+                                    .foregroundStyle(isContrast ? .orange : .primary)
+                            }
+                            .font(.caption2.weight(isContrast ? .semibold : .regular))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(isContrast ? Color.orange.opacity(0.12) : Color.lexoraSecondaryFill)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
                         }
                     }
                 }

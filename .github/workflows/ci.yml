@@ -16,17 +16,23 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Run workspace tests
         run: cargo test --workspace
-      - name: Build lexora-ffi & generate Swift UniFFI bindings
+      - name: Build lexora-ffi & verify Swift + Kotlin UniFFI bindings
         run: |
           cargo build -p lexora-ffi --lib
           cargo run -p lexora-ffi --features bindgen-cli --bin uniffi-bindgen -- generate \
             --library target/debug/liblexora_ffi.so \
             --language swift \
             --out-dir /tmp/lexora-swift-check
+          cargo run -p lexora-ffi --features bindgen-cli --bin uniffi-bindgen -- generate \
+            --library target/debug/liblexora_ffi.so \
+            --language kotlin \
+            --no-format \
+            --out-dir /tmp/lexora-kotlin-check
           test -f /tmp/lexora-swift-check/lexora_ffi.swift
+          test -f /tmp/lexora-kotlin-check/uniffi/lexora_ffi/lexora_ffi.kt
 
   apple-macos-build:
-    name: Apple XCFramework & SwiftUI macOS Build Check
+    name: Apple XCFramework & SwiftUI (iOS + macOS) Build Check
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -55,3 +61,26 @@ jobs:
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+  android-build:
+    name: Android NDK (16KB) & Compose App Bundle Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Android NDK r27c (16 KB page alignment)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" >/dev/null
+      - name: Build Android arm64-v8a Rust core & Kotlin bindings
+        run: ./scripts/build-android-libs.sh --abis arm64-v8a
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+      - name: Verify Android Debug APK & Release App Bundle (AAB)
+        run: ./gradlew assembleDebug bundleRelease
+        working-directory: android

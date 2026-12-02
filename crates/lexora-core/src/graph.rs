@@ -197,6 +197,85 @@ pub fn traverse_neighborhood(
     Ok(results)
 }
 
+/// Builds a compact, degree-prioritized snapshot of the local Knowledge Graph suitable for
+/// minimalist visual exploration on iOS, macOS, and Android.
+pub fn build_graph_snapshot(
+    storage: &Storage,
+    domain_filter: Option<&str>,
+    limit: usize,
+) -> Result<GraphSnapshot> {
+    let all_nodes = storage.list_all_nodes()?;
+    let all_aliases = storage.list_all_aliases()?;
+    let all_edges = storage.list_all_edges()?;
+
+    let mut acronym_by_node: std::collections::HashMap<String, String> =
+        std::collections::HashMap::new();
+    for alias in all_aliases {
+        if alias.alias_type == AliasType::Acronym {
+            acronym_by_node
+                .entry(alias.node_id)
+                .or_insert(alias.text);
+        }
+    }
+
+    let mut degree_by_node: std::collections::HashMap<String, usize> =
+        std::collections::HashMap::new();
+    for edge in &all_edges {
+        *degree_by_node.entry(edge.source_node_id.clone()).or_insert(0) += 1;
+        *degree_by_node.entry(edge.target_node_id.clone()).or_insert(0) += 1;
+    }
+
+    let mut filtered: Vec<GraphNodeSummary> = all_nodes
+        .into_iter()
+        .filter(|n| match domain_filter {
+            Some(dom) if !dom.trim().is_empty() => n.primary_domain.eq_ignore_ascii_case(dom),
+            _ => true,
+        })
+        .map(|n| {
+            let deg = degree_by_node.get(&n.id).copied().unwrap_or(0);
+            let acronym = acronym_by_node.get(&n.id).cloned();
+            GraphNodeSummary {
+                node_id: n.id,
+                canonical_name: n.canonical_name,
+                acronym,
+                node_type: n.node_type,
+                primary_domain: n.primary_domain,
+                verification_status: n.verification_status,
+                degree: deg,
+            }
+        })
+        .collect();
+
+    // Prioritize connected concepts first so the visual graph highlights ontology structure
+    filtered.sort_by(|a, b| {
+        b.degree
+            .cmp(&a.degree)
+            .then_with(|| a.primary_domain.cmp(&b.primary_domain))
+            .then_with(|| a.canonical_name.cmp(&b.canonical_name))
+    });
+    filtered.truncate(limit.max(1));
+
+    let included: HashSet<String> = filtered.iter().map(|n| n.node_id.clone()).collect();
+    let edges: Vec<GraphEdgeSummary> = all_edges
+        .into_iter()
+        .filter(|e| included.contains(&e.source_node_id) && included.contains(&e.target_node_id))
+        .map(|e| GraphEdgeSummary {
+            edge_id: e.id,
+            source_id: e.source_node_id,
+            target_id: e.target_node_id,
+            relation_type: e.relation_type,
+            confidence: e.confidence,
+            verification_status: e.verification_status,
+            note: e.note,
+        })
+        .collect();
+
+    Ok(GraphSnapshot {
+        nodes: filtered,
+        edges,
+    })
+}
+
 /// Merges `user_preferences`, `contextual_terms`, and translation `aliases` into a ranked,
 /// evidence-aware list of `TranslationCandidate`s without conflating user preference with
 /// official/verified sources (FR-02, FR-06, FR-07).

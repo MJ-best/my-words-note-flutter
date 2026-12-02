@@ -535,3 +535,32 @@ pub struct EngineStats {
     pub domains: BTreeMap<String, usize>,
     pub integrity_ok: bool,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GraphNodeSummary {
+    pub node_id: String,
+    pub canonical_name: String,
+    pub acronym: Option<String>,
+    pub node_type: NodeType,
+    pub primary_domain: String,
+    pub verification_status: VerificationStatus,
+    pub degree: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GraphEdgeSummary {
+    pub edge_id: String,
+    pub source_id: String,
+    pub target_id: String,
+    pub relation_type: RelationType,
+    pub confidence: f64,
+    pub verification_status: VerificationStatus,
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GraphSnapshot {
+    pub nodes: Vec<GraphNodeSummary>,
+    pub edges: Vec<GraphEdgeSummary>,
+}
+

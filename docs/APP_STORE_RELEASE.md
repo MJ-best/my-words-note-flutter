@@ -105,3 +105,6 @@ open apple/Lexora.xcodeproj
 | **App Store 스크린샷 15장** | 완료 | `docs/app-store/screenshots/{iphone,ipad,macos}/` (`python3 scripts/generate_appstore_screenshots.py`로 재생성 가능) |
 | **개인정보처리방침 & 지원 웹페이지** | 완료 | `docs/site/{index.html,privacy.html}` + `.github/workflows/pages.yml` |
 | **로컬 빌드·서명·업로드 스크립트** | 완료 | `scripts/setup-macos-local.sh`, `scripts/archive-and-upload.sh`, `apple/Config/ExportOptions-*.plist.template` |
+
+> Android (Google Play Store) 배포 가이드는 [docs/PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md)를 참고하세요.
+
