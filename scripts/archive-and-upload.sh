@@ -11,7 +11,10 @@ set -euo pipefail
 #   --archive-only             Build .xcarchive without running -exportArchive (for Xcode Organizer)
 #   --open-organizer           Open generated .xcarchive(s) in Xcode Organizer
 #   --bump-build               Increment CURRENT_PROJECT_VERSION in apple/Config/Shared.xcconfig
-#   --skip-rust                Skip rebuilding LexoraCore.xcframework & Lexora.xcodeproj
+#   --skip-rust                Skip rebuilding LexoraCore.xcframework (still refreshes .xcodeproj)
+#   --signed-archive           Sign during archive with Development profile (default: unsigned archive,
+#                              re-signed with App Store Distribution during -exportArchive so no
+#                              iOS App Development profile or physical iPhone is required)
 #
 # Optional App Store Connect API Key auth (instead of Xcode Apple ID login):
 #   Copy apple/Config/release.env.example to apple/Config/.env.release and fill in
@@ -31,6 +34,7 @@ ARCHIVE_ONLY=false
 OPEN_ORGANIZER=false
 BUMP_BUILD=false
 SKIP_RUST=false
+SIGNED_ARCHIVE=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -58,8 +62,12 @@ while [[ $# -gt 0 ]]; do
       SKIP_RUST=true
       shift
       ;;
+    --signed-archive)
+      SIGNED_ARCHIVE=true
+      shift
+      ;;
     -h|--help)
-      sed -n '3,19p' "$0"
+      sed -n '3,22p' "$0"
       exit 0
       ;;
     *)
@@ -103,6 +111,10 @@ PY
 
 TEAM_ID="$(read_xcconfig_value "$LOCAL_XCCONFIG" "DEVELOPMENT_TEAM")"
 BUNDLE_PREFIX="$(read_xcconfig_value "$LOCAL_XCCONFIG" "LEXORA_BUNDLE_ID_PREFIX")"
+IOS_BUNDLE_ID="$(read_xcconfig_value "$LOCAL_XCCONFIG" "LEXORA_IOS_BUNDLE_ID")"
+MACOS_BUNDLE_ID="$(read_xcconfig_value "$LOCAL_XCCONFIG" "LEXORA_MACOS_BUNDLE_ID")"
+IOS_BUNDLE_ID="${IOS_BUNDLE_ID:-$BUNDLE_PREFIX}"
+MACOS_BUNDLE_ID="${MACOS_BUNDLE_ID:-$BUNDLE_PREFIX}"
 
 if [[ -z "$TEAM_ID" || "$TEAM_ID" == "YOUR_APPLE_TEAM_ID" ]]; then
   echo "Error: Set a valid DEVELOPMENT_TEAM in $LOCAL_XCCONFIG." >&2
@@ -181,70 +193,114 @@ open(dst, "w", encoding="utf-8").write(content)
 PY
 }
 
+embed_archive_entitlements() {
+  local archive_path="$1"
+  local entitlements_path="$2"
+  local rel_app_path=""
+  if [[ -x /usr/libexec/PlistBuddy && -f "$archive_path/Info.plist" ]]; then
+    rel_app_path="$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:ApplicationPath" "$archive_path/Info.plist" 2>/dev/null || true)"
+  fi
+  local app_path="$archive_path/Products/${rel_app_path:-Applications/LEXORA.app}"
+  if [[ -d "$app_path" && -f "$entitlements_path" ]]; then
+    echo "==> Embedding entitlements into archived app (ad-hoc, re-signed for App Store at export)..."
+    codesign --force --sign "-" --entitlements "$entitlements_path" "$app_path"
+  fi
+}
+
 archive_target() {
   local label="$1"
   local scheme="$2"
   local destination="$3"
   local template="$4"
+  local entitlements="$5"
+  local bundle_id="$6"
   local archive_path="$ARCHIVE_DIR/${scheme}.xcarchive"
   local export_path="$EXPORT_DIR/${label}"
   local plist_path="$APPLE_DIR/Config/ExportOptions-${label}.local.plist"
 
   echo ""
-  echo "==> Archiving $scheme ($destination)..."
+  echo "==> Archiving $scheme ($destination, bundle: $bundle_id)..."
   rm -rf "$archive_path"
-  if ! xcodebuild \
-    -project "$APPLE_DIR/Lexora.xcodeproj" \
-    -scheme "$scheme" \
-    -configuration Release \
-    -destination "$destination" \
-    -archivePath "$archive_path" \
-    DEVELOPMENT_TEAM="$TEAM_ID" \
-    CODE_SIGN_STYLE=Automatic \
-    -allowProvisioningUpdates \
-    -allowProvisioningDeviceRegistration \
-    ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
-    archive; then
-    echo "" >&2
-    echo "============================================================" >&2
-    echo "Archive failed for $scheme ($BUNDLE_PREFIX)." >&2
-    echo "If the error says 'No profiles ... were found', check:" >&2
-    echo "  1) Xcode -> Settings -> Accounts에 Apple Developer 계정이 로그인되어 있는지 확인" >&2
-    echo "  2) open apple/Lexora.xcodeproj 실행 -> 타겟 '$scheme' -> Signing & Capabilities에서" >&2
-    echo "     'Automatically manage signing' 체크 및 Team 선택 후 프로파일 자동 생성 확인" >&2
-    echo "  3) iOS 개발 프로파일 생성을 위해 Apple Developer 계정에 iPhone/iPad가 최소 1대 등록되어 있는지 확인" >&2
-    echo "     (또는 Xcode GUI에서 Product -> Archive를 직접 실행)" >&2
-    echo "============================================================" >&2
-    return 1
+
+  if [[ "$SIGNED_ARCHIVE" == "true" ]]; then
+    if ! xcodebuild \
+      -project "$APPLE_DIR/Lexora.xcodeproj" \
+      -scheme "$scheme" \
+      -configuration Release \
+      -destination "$destination" \
+      -archivePath "$archive_path" \
+      DEVELOPMENT_TEAM="$TEAM_ID" \
+      CODE_SIGN_STYLE=Automatic \
+      -allowProvisioningUpdates \
+      -allowProvisioningDeviceRegistration \
+      ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"} \
+      archive; then
+      echo "" >&2
+      echo "============================================================" >&2
+      echo "Signed archive failed for $scheme ($bundle_id)." >&2
+      echo "Tip: 기본 모드(--signed-archive 생략)로 실행하면 iOS 개발 프로파일/실기기 없이" >&2
+      echo "     아카이브 후 -exportArchive 단계에서 App Store 배포 서명을 자동 수행합니다." >&2
+      echo "============================================================" >&2
+      return 1
+    fi
+  else
+    # Build unsigned archive so Release archiving never blocks on missing iOS App Development
+    # profiles or unregistered physical devices. Real App Store Distribution signing happens
+    # in -exportArchive (or Xcode Organizer -> Distribute App).
+    xcodebuild \
+      -project "$APPLE_DIR/Lexora.xcodeproj" \
+      -scheme "$scheme" \
+      -configuration Release \
+      -destination "$destination" \
+      -archivePath "$archive_path" \
+      DEVELOPMENT_TEAM="$TEAM_ID" \
+      CODE_SIGNING_ALLOWED=NO \
+      CODE_SIGNING_REQUIRED=NO \
+      CODE_SIGN_IDENTITY="" \
+      archive
+    embed_archive_entitlements "$archive_path" "$entitlements"
   fi
 
   if [[ "$ARCHIVE_ONLY" == "true" ]]; then
     echo "==> Archive ready (skipped export): $archive_path"
-  elif [[ "$DO_UPLOAD" == "true" ]]; then
-    echo "==> Uploading $scheme to App Store Connect..."
-    render_export_plist "$template" "$plist_path"
-    rm -rf "$export_path"
-    xcodebuild \
-      -exportArchive \
-      -archivePath "$archive_path" \
-      -exportPath "$export_path" \
-      -exportOptionsPlist "$plist_path" \
-      -allowProvisioningUpdates \
-      ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
-    echo "==> Uploaded $scheme! Check TestFlight / App Store Connect in a few minutes."
   else
-    echo "==> Exporting local App Store package for $scheme..."
+    if [[ "$DO_UPLOAD" == "true" ]]; then
+      echo "==> Signing & uploading $scheme to App Store Connect..."
+    else
+      echo "==> Signing & exporting local App Store package for $scheme..."
+    fi
     render_export_plist "$template" "$plist_path"
     rm -rf "$export_path"
-    xcodebuild \
+    if ! xcodebuild \
       -exportArchive \
       -archivePath "$archive_path" \
       -exportPath "$export_path" \
       -exportOptionsPlist "$plist_path" \
       -allowProvisioningUpdates \
-      ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
-    echo "==> Archive ready: $archive_path"
-    echo "==> Export ready:  $export_path"
+      ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}; then
+      echo "" >&2
+      echo "============================================================" >&2
+      echo "App Store export/upload failed for $scheme ($bundle_id)." >&2
+      echo "Archive 자체는 성공했습니다: $archive_path" >&2
+      echo "" >&2
+      echo "아래 항목을 확인해 주세요:" >&2
+      echo "  1) Xcode -> Settings -> Accounts에 유료 Apple Developer 계정이 로그인되어 있는지 확인" >&2
+      echo "     (또는 apple/Config/.env.release에 Admin 권한 App Store Connect API Key 설정)" >&2
+      echo "  2) https://developer.apple.com/account 에서 최신 개발자 약관 동의 및 멤버십 활성 확인" >&2
+      echo "  3) https://developer.apple.com/account/resources/identifiers/list 에" >&2
+      echo "     Bundle ID '$bundle_id' 등록 확인" >&2
+      echo "  4) --upload 사용 시 https://appstoreconnect.apple.com 에서 앱 레코드가 먼저 생성되어 있어야 함" >&2
+      echo "  5) 대안: Xcode Organizer에서 GUI로 배포 진행:" >&2
+      echo "       open \"$archive_path\"" >&2
+      echo "============================================================" >&2
+      return 1
+    fi
+    if [[ "$DO_UPLOAD" == "true" ]]; then
+      echo "==> Uploaded $scheme! Check TestFlight / App Store Connect in a few minutes."
+    else
+      echo "==> Archive ready: $archive_path"
+      echo "==> Export ready:  $export_path"
+    fi
   fi
 
   if [[ "$OPEN_ORGANIZER" == "true" ]]; then
@@ -253,11 +309,17 @@ archive_target() {
 }
 
 if [[ "$PLATFORM" == "ios" || "$PLATFORM" == "all" ]]; then
-  archive_target "iOS" "Lexora-iOS" "generic/platform=iOS" "$APPLE_DIR/Config/ExportOptions-iOS.plist.template"
+  archive_target "iOS" "Lexora-iOS" "generic/platform=iOS" \
+    "$APPLE_DIR/Config/ExportOptions-iOS.plist.template" \
+    "$APPLE_DIR/Entitlements/Lexora-iOS.entitlements" \
+    "$IOS_BUNDLE_ID"
 fi
 
 if [[ "$PLATFORM" == "macos" || "$PLATFORM" == "all" ]]; then
-  archive_target "macOS" "Lexora-macOS" "generic/platform=macOS" "$APPLE_DIR/Config/ExportOptions-macOS.plist.template"
+  archive_target "macOS" "Lexora-macOS" "generic/platform=macOS" \
+    "$APPLE_DIR/Config/ExportOptions-macOS.plist.template" \
+    "$APPLE_DIR/Entitlements/Lexora-macOS.entitlements" \
+    "$MACOS_BUNDLE_ID"
 fi
 
 echo ""

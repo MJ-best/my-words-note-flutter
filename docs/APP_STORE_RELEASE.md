@@ -52,6 +52,8 @@ cd my-words-note-flutter
 ./scripts/archive-and-upload.sh --platform all --archive-only --open-organizer --skip-rust
 ```
 
+> **참고**: `archive-and-upload.sh`는 기본적으로 아카이브 단계에서 개발 프로파일 서명을 생략(`CODE_SIGNING_ALLOWED=NO`)하고 권한(`.entitlements`)만 임시 포함(ad-hoc)한 뒤, **Xcode Organizer 또는 `-exportArchive` 단계에서 App Store Distribution 서명**을 수행합니다. 따라서 Apple Developer 계정에 실물 iPhone/iPad가 등록되지 않았거나 `iOS App Development` 프로파일이 없어도 에러 없이 아카이브할 수 있습니다.
+
 Xcode Organizer가 열리면 각 Archive(`Lexora-iOS`, `Lexora-macOS`)에서:
 1. **Validate App** 클릭 (서명·권한·아이콘·Privacy Manifest 사전 검증)
 2. 이상 없으면 **Distribute App → App Store Connect → Upload** 클릭
