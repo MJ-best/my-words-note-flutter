@@ -166,7 +166,23 @@ PY
   echo "==> Bumped CURRENT_PROJECT_VERSION to $NEW_BUILD in apple/Config/Shared.xcconfig"
 fi
 
+NEED_RUST_REBUILD=false
 if [[ "$SKIP_RUST" == "false" || ! -d "$APPLE_DIR/LexoraCore.xcframework" ]]; then
+  NEED_RUST_REBUILD=true
+else
+  GEN_HEADER="$APPLE_DIR/LexoraApp/Generated/lexora_ffiFFI.h"
+  IOS_HEADER="$APPLE_DIR/LexoraCore.xcframework/ios-arm64/Headers/lexora_ffiFFI.h"
+  MAC_HEADER="$APPLE_DIR/LexoraCore.xcframework/macos-arm64_x86_64/Headers/lexora_ffiFFI.h"
+  if [[ -f "$GEN_HEADER" ]]; then
+    if [[ ! -f "$IOS_HEADER" ]] || ! cmp -s "$GEN_HEADER" "$IOS_HEADER" || [[ ! -f "$MAC_HEADER" ]] || ! cmp -s "$GEN_HEADER" "$MAC_HEADER"; then
+      echo "==> Detected outdated apple/LexoraCore.xcframework (FFI header changed since last Rust build)."
+      echo "==> Rebuilding LexoraCore.xcframework automatically even though --skip-rust was passed..."
+      NEED_RUST_REBUILD=true
+    fi
+  fi
+fi
+
+if [[ "$NEED_RUST_REBUILD" == "true" ]]; then
   echo "==> Building LexoraCore.xcframework and regenerating Lexora.xcodeproj..."
   "$REPO_ROOT/scripts/build-apple-xcframework.sh"
 elif command -v xcodegen >/dev/null 2>&1; then
