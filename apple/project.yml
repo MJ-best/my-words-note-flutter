@@ -26,14 +26,13 @@ targets:
         PRODUCT_NAME: LEXORA
         PRODUCT_BUNDLE_IDENTIFIER: $(LEXORA_IOS_BUNDLE_ID)
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Entitlements/Lexora-iOS.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
         INFOPLIST_KEY_CFBundleDisplayName: LEXORA
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-    entitlements:
-      path: Entitlements/Lexora-iOS.entitlements
     info:
       path: Generated/Info-iOS.plist
       properties:
@@ -86,13 +85,12 @@ targets:
         PRODUCT_NAME: LEXORA
         PRODUCT_BUNDLE_IDENTIFIER: $(LEXORA_MACOS_BUNDLE_ID)
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Entitlements/Lexora-macOS.entitlements
         ARCHS: "$(ARCHS_STANDARD)"
         COMBINE_HIDPI_IMAGES: YES
         ENABLE_HARDENED_RUNTIME: YES
         INFOPLIST_KEY_CFBundleDisplayName: LEXORA
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.reference
-    entitlements:
-      path: Entitlements/Lexora-macOS.entitlements
     info:
       path: Generated/Info-macOS.plist
       properties:
