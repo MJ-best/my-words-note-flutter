@@ -60,7 +60,7 @@ jobs:
           codesign --force --sign "-" \
             --entitlements apple/Entitlements/Lexora-macOS.entitlements \
             apple/build/ci-archives/Lexora-macOS.xcarchive/Products/Applications/LEXORA.app
-          codesign -d --entitlements :- \
+          codesign -d --entitlements - --xml \
             apple/build/ci-archives/Lexora-macOS.xcarchive/Products/Applications/LEXORA.app | grep -q "com.apple.security.app-sandbox"
           /usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleIdentifier" \
             apple/build/ci-archives/Lexora-macOS.xcarchive/Info.plist
